@@ -21,7 +21,7 @@ public static class Bootstrapper
             sp.GetRequiredService<EntityManager>()
         ));
         services.AddSingleton<EntityManager>();
-
+        services.AddSingleton<EntityRegistry>();
         services.AddSingleton<Clock>();
 
         return services;

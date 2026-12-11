@@ -13,6 +13,7 @@ public static class Bootstrapper
     public static IServiceCollection RegisterCoreServices(IServiceCollection services)
     {
         services.AddSingleton<ChannelHub>();
+        services.AddSingleton<CommandBuffer>();
         services.AddSingleton<ObjectPoolProvider, DefaultObjectPoolProvider>();
         services.AddSingleton<ThreadManager>();
 

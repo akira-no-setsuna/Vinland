@@ -5,7 +5,19 @@ namespace Vinland.Core.Infrastructure.Services;
 public sealed class EntityRegistry
 {
     readonly Dictionary<long, ProtoPackedEntity> _entities = new();
-    public bool TryAdd(long id, ProtoPackedEntity entity) => _entities.TryAdd(id, entity);
+    private long _currentId = 1;
+    public bool TryAdd(long? id, ProtoPackedEntity entity, out long assignedId)
+    {
+        if (id == null)
+        {
+            while (!_entities.TryAdd(_currentId, entity))
+                _currentId++;
+            assignedId = _currentId++;
+            return true;
+        }
+        assignedId = (long)id;
+        return _entities.TryAdd((long)id, entity);
+    }
     public bool Remove(long id) => _entities.Remove(id);
     public bool TryGet(long id, out ProtoPackedEntity entity) => _entities.TryGetValue(id, out entity);
 }

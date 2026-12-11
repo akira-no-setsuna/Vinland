@@ -18,6 +18,18 @@ public sealed class EntityRegistry
         assignedId = (long)id;
         return _entities.TryAdd((long)id, entity);
     }
+    
+    public bool TryGet(long? id, out ProtoPackedEntity entity)
+    {
+        if (id == null)
+        {
+            entity = default;
+            return false;
+        }
+
+        return _entities.TryGetValue(id.Value, out entity);
+    }
+    
     public bool Remove(long id) => _entities.Remove(id);
-    public bool TryGet(long id, out ProtoPackedEntity entity) => _entities.TryGetValue(id, out entity);
+    
 }

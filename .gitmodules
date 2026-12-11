@@ -1,0 +1,6 @@
+[submodule "Libs/ecsproto"]
+	path = Libs/ecsproto
+	url = https://gitverse.ru/leopotam/ecsproto
+[submodule "Libs/ecsproto-qol"]
+	path = Libs/ecsproto-qol
+	url = https://gitverse.ru/leopotam/ecsproto-qol

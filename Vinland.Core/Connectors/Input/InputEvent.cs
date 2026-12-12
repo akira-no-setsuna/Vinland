@@ -1,6 +1,7 @@
 namespace Vinland.Core.Connectors.Input;
 
 public readonly record struct InputEvent(
+    long Id,
     InputAction Action,
     InputEventType Type
 );

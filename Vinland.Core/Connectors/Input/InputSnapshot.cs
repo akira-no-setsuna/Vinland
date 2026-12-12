@@ -1,13 +1,14 @@
 namespace Vinland.Core.Connectors.Input;
 
 public readonly record struct InputSnapshot(
+    long Id,
     bool MoveLeft,
     bool MoveRight,
     bool MoveUp,
     bool MoveDown
 )
 {
-    public readonly Vector2 MoveDirection
+    public Vector2 MoveDirection
     {
         get
         {
@@ -19,6 +20,14 @@ public readonly record struct InputSnapshot(
             return dir.LengthSquared() > 0
                 ? Vector2.Normalize(dir)
                 : Vector2.Zero;
+        }
+        init
+        {
+            const float threshold = 0.01f;
+            MoveLeft = value.X < -threshold;
+            MoveRight = value.X > threshold;
+            MoveUp = value.Y < -threshold;
+            MoveDown = value.Y > threshold;
         }
     }
 }

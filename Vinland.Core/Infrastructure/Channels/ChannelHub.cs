@@ -1,25 +1,19 @@
+using System.Collections.Concurrent;
 using System.Threading.Channels;
 using Vinland.Core.Connectors.Input;
+using Vinland.Core.Entities.Controller;
 
 namespace Vinland.Core.Infrastructure.Channels;
 
 public class ChannelHub
 {
-    // Input
-    public Channel<InputSnapshot> InputSnapshots { get; } = Channel.CreateBounded<InputSnapshot>(
-        new BoundedChannelOptions(1)
-        {
-            FullMode = BoundedChannelFullMode.DropOldest,
-            SingleReader = true,
-            SingleWriter = true
-        });
-
-    public Channel<InputEvent> InputEvents { get; } = Channel.CreateBounded<InputEvent>(
+    // Controller
+    public ConcurrentDictionary<long, ActionState> ActionStates { get; } = new();
+    public Channel<ActionIntent> ActionIntents { get; } = Channel.CreateBounded<ActionIntent>(
         new BoundedChannelOptions(64)
         {
             FullMode = BoundedChannelFullMode.DropOldest,
             SingleReader = true,
-            SingleWriter = true
         });
 
     public Channel<HostCommand> Host { get; } = Channel.CreateBounded<HostCommand>(

@@ -1,34 +1,33 @@
-using Godot;
 using Vinland.Core.Connectors.Input;
+using Vinland.Core.Entities.Controller;
 using Vinland.Core.Infrastructure.Channels;
-using InputEvent = Vinland.Core.Connectors.Input.InputEvent;
 
-namespace Vinland.Godot.input;
+namespace Vinland.Godot.Connector.Input;
 
-public class GodotInputSource(ChannelHub channelHub) : InputSource(channelHub)
+public class GodotInputSource(ChannelHub channelHub, long id) : InputSource(channelHub, id)
 {
-    protected override void ReadSnapshot()
+    protected override ActionState ReadSnapshot() 
     {
-        InputSnapshot = InputSnapshot with
+        return new ActionState
         {
-            MoveUp = Input.IsActionPressed("move_up"),
-            MoveDown = Input.IsActionPressed("move_down"),
-            MoveLeft = Input.IsActionPressed("move_left"),
-            MoveRight = Input.IsActionPressed("move_right")
+            MoveUp = global::Godot.Input.IsActionPressed("move_up"),
+            MoveDown = global::Godot.Input.IsActionPressed("move_down"),
+            MoveLeft = global::Godot.Input.IsActionPressed("move_left"),
+            MoveRight = global::Godot.Input.IsActionPressed("move_right")
         };
     }
 
     protected override void ReadEvents()
     {
-        CheckAction(InputAction.Attack, "attack");
+        CheckAction(GameAction.Attack, "attack");
     }
 
-    private void CheckAction(InputAction action, string actionName)
+    private void CheckAction(GameAction gameAction, string actionName)
     {
-        if (Input.IsActionJustPressed(actionName))
-            InputEvents.Enqueue(new InputEvent(action, InputEventType.Pressed));
+        if (global::Godot.Input.IsActionJustPressed(actionName))
+            InputEvents.Enqueue(new ActionIntent(Id, gameAction, ActionPhase.Pressed));
 
-        if (Input.IsActionJustReleased(actionName))
-            InputEvents.Enqueue(new InputEvent(action, InputEventType.Released));
+        if (global::Godot.Input.IsActionJustReleased(actionName))
+            InputEvents.Enqueue(new ActionIntent(Id, gameAction, ActionPhase.Released));
     }
 }

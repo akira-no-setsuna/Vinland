@@ -11,19 +11,19 @@ public class PhysicsManager(Node2D level, Dictionary<long, CharacterBody2D> enti
 
     public void SetVelocity(SetVelocity cmd)
     {
-        if (!entitiesBody.TryGetValue(cmd.EntityID, out var entityBody))
+        if (!entitiesBody.TryGetValue(cmd.Id, out var entityBody))
         {
             Log.Debug(
-                "Skipping {Command}: entity {EntityID} not found in body registry ",
-                nameof(SetVelocity), cmd.EntityID);
+                "Skipping {Command}: entity {Id} not found in body registry ",
+                nameof(SetVelocity), cmd.Id);
             return;
         }
 
         if (!GodotObject.IsInstanceValid(entityBody))
         {
             Log.Warning(
-                "Skipping {Command}: entity {EntityID} is present in registry but its ",
-                nameof(SetVelocity), cmd.EntityID);
+                "Skipping {Command}: entity {Id} is present in registry but its ",
+                nameof(SetVelocity), cmd.Id);
             return;
         }
 
@@ -52,7 +52,7 @@ public class PhysicsManager(Node2D level, Dictionary<long, CharacterBody2D> enti
             {
                 skippedOrigins++;
                 Log.Warning(
-                    "RayCast origin {EntityID} present in registry but Godot body is " +
+                    "RayCast origin {Id} present in registry but Godot body is " +
                     "invalid (null or freed) — possible lifecycle leak; skipping whole request",
                     rc.Origin);
                 continue;
@@ -73,7 +73,7 @@ public class PhysicsManager(Node2D level, Dictionary<long, CharacterBody2D> enti
                 {
                     skippedTargets++;
                     Log.Warning(
-                        "RayCast target {EntityID} present in registry but Godot body is " +
+                        "RayCast target {Id} present in registry but Godot body is " +
                         "invalid (null or freed) — possible lifecycle leak; treating as not visible",
                         targetId);
                     continue;

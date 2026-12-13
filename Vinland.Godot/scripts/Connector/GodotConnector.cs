@@ -40,7 +40,6 @@ public class GodotConnector : Core.Connectors.Connector
 
                 body.Velocity = direction * 16.0f;
             }
-
             body.MoveAndSlide();
         }
     }
@@ -77,12 +76,6 @@ public class GodotConnector : Core.Connectors.Connector
 
     private void Spawn(SpawnCommand cmd)
     {
-        if (cmd.EntityID == null)
-        {
-            Log.Warning("Entity {ID} not found, cannot spawn", cmd.EntityID);
-            return;
-        }
-
         var kind = cmd.Kind.ToString().ToLowerInvariant();
 
         if (!_sceneCache.TryGetValue(kind, out var scene))
@@ -96,7 +89,7 @@ public class GodotConnector : Core.Connectors.Connector
         instance.Position = cmd.Position.ToGodot();
 
         _level.AddChild(instance);
-        _entitiesBody.Add((long)cmd.EntityID, instance);
+        _entitiesBody.Add((long)cmd.Id, instance);
     }
 
     protected override PositionSnapshot PositionSnapshot()

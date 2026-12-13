@@ -22,10 +22,11 @@ public readonly record struct ActionState(
         }
         init
         {
-            MoveLeft  = value.X < -0.01f;
-            MoveRight = value.X >  0.01f;
-            MoveUp    = value.Y < -0.01f;
-            MoveDown  = value.Y >  0.01f;
+            const float threshold = 0.01f;
+            MoveLeft = value.X < -threshold;
+            MoveRight = value.X > threshold;
+            MoveUp = value.Y < -threshold;
+            MoveDown = value.Y > threshold;
         }
     }
 }

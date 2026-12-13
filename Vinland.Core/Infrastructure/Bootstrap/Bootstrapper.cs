@@ -2,6 +2,8 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.ObjectPool;
 using Serilog;
 using Vinland.Core.Connectors.Input;
+using Vinland.Core.ECS.Services;
+using Vinland.Core.ECS.Systems;
 using Vinland.Core.Entities;
 using Vinland.Core.Infrastructure.Channels;
 using Vinland.Core.Infrastructure.Services;
@@ -10,21 +12,28 @@ namespace Vinland.Core.Infrastructure.Bootstrap;
 
 public static class Bootstrapper
 {
-    public static IServiceCollection RegisterCoreServices(IServiceCollection services)
+    public static void RegisterCoreServices(IServiceCollection services)
     {
+        services.AddSingleton<GameStartup>();
         services.AddSingleton<ChannelHub>();
-        services.AddSingleton<ObjectPoolProvider, DefaultObjectPoolProvider>();
         services.AddSingleton<ThreadManager>();
-
-        services.AddSingleton(sp => new Simulation(
-            sp.GetRequiredService<ChannelHub>(),
-            sp.GetRequiredService<EntityManager>()
-        ));
-        services.AddSingleton<EntityManager>();
-
+        services.AddSingleton<CommandBuffer>();
+        services.AddSingleton<ObjectPoolProvider, DefaultObjectPoolProvider>();
         services.AddSingleton<Clock>();
+        
+        // ECS Systems
+        services.AddSingleton<CommandReaderSystem>();
+        services.AddSingleton<BrainSystem>();
+        services.AddSingleton<MovementSystem>();
+        services.AddSingleton<PerceptionSystem>();
 
-        return services;
+        
+        // ECS Services
+        services.AddSingleton<EntityLifecycleService>();
+        services.AddSingleton<PositionSyncService>();
+        services.AddSingleton<PerceptionResponseService>();
+        
+        services.AddSingleton<EntityRegistry>();
     }
 
     public static IServiceProvider ConfigureServices(IExternalModules modules)
@@ -37,7 +46,7 @@ public static class Bootstrapper
         var missing = RuntimeContract.Required.Where(t => !registered.Contains(t)).ToArray();
 
         if (missing.Length > 0)
-            Log.Error("Host не зарегистрировал обязательные сервисы: {@MissingServices}",
+            Log.Error("Host has not registered required services: {@MissingServices}",
                 missing.Select(t => t.Name));
 
         return services.BuildServiceProvider(new ServiceProviderOptions

@@ -9,7 +9,7 @@ public abstract class BaseThread
 
     public void Start()
     {
-        Prepare();
+        Init();
         _isInitialized = true;
     }
 
@@ -24,7 +24,7 @@ public abstract class BaseThread
         Update(deltaTime);
     }
 
-    protected virtual void Prepare()
+    protected virtual void Init()
     {
     }
 

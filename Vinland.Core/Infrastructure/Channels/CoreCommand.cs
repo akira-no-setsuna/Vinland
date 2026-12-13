@@ -4,13 +4,13 @@ namespace Vinland.Core.Infrastructure.Channels;
 
 public abstract record CoreCommand;
 
-public sealed record Spawn(
-    long? Id,
+public sealed record SpawnCommand(
+    long Id,
     EntityKind Kind,
     Vector2 Position
 ) : CoreCommand;
 
-public sealed record Despawn(
+public sealed record DespawnCommand(
     long Id
 ) : CoreCommand;
 

@@ -7,6 +7,7 @@ namespace Vinland.Core.Connectors.Input;
 public abstract class InputSource(ChannelHub channelHub, long id)
 {
     protected readonly long Id = id;
+
     protected readonly Queue<ActionIntent> InputEvents = new();
 
     public void Update()

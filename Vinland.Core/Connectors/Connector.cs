@@ -17,7 +17,7 @@ public abstract class Connector(IExternalModules modules)
     // DI
     private IServiceProvider _services;
 
-    private Simulation _simulation;
+    private GameStartup _gameStartup;
 
     private ThreadManager _threadManager;
 
@@ -31,7 +31,7 @@ public abstract class Connector(IExternalModules modules)
         _threadManager = _services.GetRequiredService<ThreadManager>();
 
 
-        _simulation = _services.GetRequiredService<Simulation>();
+        _gameStartup = _services.GetRequiredService<GameStartup>();
         ChannelHub = _services.GetRequiredService<ChannelHub>();
 
         _inputSource = _services.GetRequiredService<InputSource>();
@@ -39,7 +39,7 @@ public abstract class Connector(IExternalModules modules)
 
         Log.Information("=== Initializing game ===");
 
-        _threadManager.Start([_simulation]);
+        _threadManager.Start([_gameStartup]);
     }
 
     public void Update(float deltaTime)

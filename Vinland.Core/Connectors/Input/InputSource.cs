@@ -1,31 +1,31 @@
 using Serilog;
+using Vinland.Core.Entities.Controller;
 using Vinland.Core.Infrastructure.Channels;
 
 namespace Vinland.Core.Connectors.Input;
 
-public abstract class InputSource(ChannelHub channelHub)
+public abstract class InputSource(ChannelHub channelHub, long id)
 {
-    protected Queue<InputEvent> InputEvents = new();
-    protected InputSnapshot InputSnapshot = new();
+    protected readonly long Id = id;
+    protected readonly Queue<ActionIntent> InputEvents = new();
 
     public void Update()
     {
-        ReadSnapshot();
+        var snapshot = ReadSnapshot();
         ReadEvents();
-
-        if (!channelHub.InputSnapshots.Writer.TryWrite(InputSnapshot))
-            Log.Warning("Failed to write input snapshot.");
+    
+        channelHub.ActionStates[Id] = snapshot;
 
         while (InputEvents.TryDequeue(out var evt))
-            if (!channelHub.InputEvents.Writer.TryWrite(evt))
+            if (!channelHub.ActionIntents.Writer.TryWrite(evt))
                 Log.Warning("Failed to write input event.");
     }
 
     public void Release()
     {
-        channelHub.InputSnapshots.Writer.TryWrite(new InputSnapshot());
+        channelHub.ActionStates[Id] = new ActionState();
     }
 
-    protected abstract void ReadSnapshot();
+    protected abstract ActionState ReadSnapshot();
     protected abstract void ReadEvents();
 }

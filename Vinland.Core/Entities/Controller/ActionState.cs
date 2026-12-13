@@ -1,7 +1,6 @@
-namespace Vinland.Core.Connectors.Input;
+namespace Vinland.Core.Entities.Controller;
 
-public readonly record struct InputSnapshot(
-    long Id,
+public readonly record struct ActionState(
     bool MoveLeft,
     bool MoveRight,
     bool MoveUp,

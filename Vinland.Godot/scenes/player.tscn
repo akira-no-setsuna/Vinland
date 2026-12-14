@@ -60,6 +60,7 @@ animations = [{
 }]
 
 [node name="knight" type="CharacterBody2D" unique_id=1880220649]
+motion_mode = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=727688158]
 rotation = 1.5707964

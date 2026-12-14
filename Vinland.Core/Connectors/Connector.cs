@@ -16,9 +16,7 @@ public abstract class Connector(IExternalModules modules)
 
     // DI
     private IServiceProvider _services;
-
     private GameStartup _gameStartup;
-
     private ThreadManager _threadManager;
 
     public void Initialize()

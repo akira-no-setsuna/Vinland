@@ -45,14 +45,14 @@ public sealed class EntityLifecycleService
         _hub.ActionStates.TryAdd(cmd.Id, new ActionState()); 
         _hub.Core.Writer.TryWrite(cmd);
         
-        Log.Information("Spawn: entity {Id} added", cmd.Id);
+        Log.Information("Entity {Id} added", cmd.Id);
     }
 
     public void Despawn(DespawnCommand cmd)
     {
         if (!_registry.TryGet(cmd.Id, out  var packed))
         {
-            Log.Warning("Despawn: entity {Id} not found, skipped", cmd.Id);
+            Log.Warning("Entity {Id} not found, skipped", cmd.Id);
             return;
         }
         
@@ -70,6 +70,6 @@ public sealed class EntityLifecycleService
         _hub.ActionStates.TryRemove(cmd.Id, out _);
         _hub.Core.Writer.TryWrite(cmd);
         
-        Log.Information("Despawn: entity {Id} removed", cmd.Id);
+        Log.Information("Entity {Id} removed", cmd.Id);
     }
 }

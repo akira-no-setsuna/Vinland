@@ -69,15 +69,16 @@ public class PhysicsManager(Node2D level, Dictionary<long, CharacterBody2D> enti
                     continue;
                 }
 
-                if (!GodotObject.IsInstanceValid(targetBody))
+                if (!GodotObject.IsInstanceValid(originBody))
                 {
-                    skippedTargets++;
+                    skippedOrigins++;
+                    entitiesBody.Remove(rc.Origin);
                     Log.Warning(
-                        "RayCast target {Id} present in registry but Godot body is " +
-                        "invalid (null or freed) — possible lifecycle leak; treating as not visible",
-                        targetId);
+                        "RayCast origin {Id} present in registry but Godot body is invalid — removed from registry",
+                        rc.Origin);
                     continue;
                 }
+
 
                 var to = targetBody.GlobalPosition;
 
@@ -104,13 +105,20 @@ public class PhysicsManager(Node2D level, Dictionary<long, CharacterBody2D> enti
 
             results.Add(new RayCastResult(rc.Origin, visible));
         }
-
-        if (skippedOrigins > 0 || skippedTargets > 0 || degenerateRays > 0)
+        
+        if (skippedOrigins > 0 || skippedTargets > 0)
+        {
             Log.Debug(
-                "RayCast batch: {RaysCast} rays, {Requests} requests, " +
-                "{SkippedOrigins} origins skipped, {SkippedTargets} targets skipped, " +
-                "{Degenerate} degenerate (too close)",
-                raysCast, request.Requests.Count, skippedOrigins, skippedTargets, degenerateRays);
+                "RayCast batch had skipped entities: {SkippedOrigins} origins, {SkippedTargets} targets (rays: {RaysCast}, degenerate: {Degenerate})",
+                skippedOrigins, skippedTargets, raysCast, degenerateRays);
+        }
+        else if (degenerateRays > 0)
+        {
+            Log.Verbose(
+                "RayCast batch: {RaysCast} rays, {Requests} requests, {Degenerate} degenerate (too close)",
+                raysCast, request.Requests.Count, degenerateRays);
+        }
+
 
         return new RayCastResponse(results);
     }

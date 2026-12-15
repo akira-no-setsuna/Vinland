@@ -1,6 +1,7 @@
 using System.Globalization;
 using Serilog;
 using Serilog.Core;
+using Serilog.Enrichers.CallerInfo;
 using Serilog.Events;
 using Serilog.Sinks.SystemConsole.Themes;
 
@@ -30,10 +31,18 @@ public static class Logger
             .Enrich.FromLogContext()
             .Enrich.With<ThreadNameEnricher>()
             // .Enrich.With<GameTickEnricher>()
+            .Enrich.WithCallerInfo(        includeFileInfo: true,      // добавить имя файла и номер строки
+                assemblyPrefix: "Vinland.", // префикс сборок вашего проекта
+                filePathDepth: 1            // (опционально) глубина пути к файлу
+                    )
+            
             .WriteTo.Console(
                 theme: AnsiConsoleTheme.Code,
-                applyThemeToRedirectedOutput: true
+                applyThemeToRedirectedOutput: true,
+                outputTemplate:
+                "{Timestamp:HH:mm:ss} [{Level:u3}] [{SourceFile}] {Method}: {Message:lj}{NewLine}{Exception}"
             )
+            
             // Main Log
             .WriteTo.Async(a => a.File(
                 LOG_FILE_TEMPLATE,
@@ -43,8 +52,8 @@ public static class Logger
                 fileSizeLimitBytes: 10 * 1024 * 1024, // 10 MB
                 shared: false,
                 outputTemplate:
-                "[{Timestamp:HH:mm:ss.fff} {Level:u3} Tick:{GameTick} [{ThreadName}]: {Message:lj}{NewLine}{Exception}"
-            ))
+                "[{Timestamp:HH:mm:ss} {Level:u3}] [{SourceContext}] {Method} ({LineNumber}): {Message:lj}{NewLine}{Exception}"
+                ))
 
             // Error Log
             .WriteTo.Logger(lc => lc

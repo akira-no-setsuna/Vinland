@@ -24,6 +24,11 @@ public struct StateComponent
     public EntityState State;
 }
 
+public struct InventoryComponent
+{
+    public Weapon MainSlot;
+}
+
 public struct VisionComponent
 {
     public long? TargetId;

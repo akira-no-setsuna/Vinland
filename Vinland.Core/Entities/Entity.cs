@@ -13,6 +13,13 @@ public enum EntityState
     Follow = 3
 }
 
+public enum Weapon
+{
+    Sword,
+    Bow,
+}
+
+
 public abstract record EntityDefinition(
     string Species,
     string Role,

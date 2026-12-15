@@ -14,6 +14,11 @@ public sealed record DespawnCommand(
     long Id
 ) : CoreCommand;
 
+public sealed record EquipCommand(
+    long OwnerId,
+    Weapon Weapon
+) : CoreCommand;
+
 public sealed record SetVelocity(
     long Id,
     Vector2 Velocity

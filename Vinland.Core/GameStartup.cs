@@ -24,7 +24,8 @@ public class GameStartup(
     
     EntityLifecycleService  entityLifecycle,
     PositionSyncService positionSync,
-    PerceptionResponseService perceptionResponse
+    PerceptionResponseService perceptionResponse,
+    InventoryService inventory
     ) : BaseThread
 {
     public override string ThreadName { get; } = "Simulation";
@@ -49,6 +50,7 @@ public class GameStartup(
             .AddService(entityLifecycle)
             .AddService(positionSync)
             .AddService(perceptionResponse)
+            .AddService(inventory)
 
 
             .AddSystem(commandReader, 1)
@@ -60,6 +62,7 @@ public class GameStartup(
 
         buffer.Enqueue(new SpawnCommand(1, EntityKind.Player, Vector2.Zero));
         buffer.Enqueue(new SpawnCommand(2, EntityKind.Enemy, Vector2.Zero));
+        buffer.Enqueue(new EquipCommand(1, Weapon.Sword));
     }
 
     protected override void Update(float deltaTime)

@@ -16,13 +16,19 @@ public class ChannelHub
             SingleReader = true,
         });
 
-    public Channel<HostCommand> Host { get; } = Channel.CreateBounded<HostCommand>(
+    public Channel<IToMain> Main { get; } = Channel.CreateBounded<IToMain>(
         new BoundedChannelOptions(512)
         {
             FullMode = BoundedChannelFullMode.DropOldest
         });
 
-    public Channel<CoreCommand> Core { get; } = Channel.CreateBounded<CoreCommand>(
+    public Channel<IToLogic> Logic { get; } = Channel.CreateBounded<IToLogic>(
+        new BoundedChannelOptions(512)
+        {
+            FullMode = BoundedChannelFullMode.DropOldest
+        });
+    
+    public Channel<IToPhysics> Physics { get; } = Channel.CreateBounded<IToPhysics>(
         new BoundedChannelOptions(512)
         {
             FullMode = BoundedChannelFullMode.DropOldest

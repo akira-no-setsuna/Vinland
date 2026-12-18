@@ -2,17 +2,16 @@ using Vinland.Core.Entities;
 
 namespace Vinland.Core.Infrastructure.Channels;
 
-public abstract record CoreCommand;
-
+public interface IToLogic;
 public sealed record SpawnCommand(
     long Id,
     EntityKind Kind,
     Vector2 Position
-) : CoreCommand;
+) : IToLogic, IToMain, IToPhysics;
 
 public sealed record DespawnCommand(
     long Id
-) : CoreCommand;
+) : IToLogic, IToMain, IToPhysics;
 
 public sealed record EquipCommand(
     long OwnerId,
@@ -22,7 +21,7 @@ public sealed record EquipCommand(
 public sealed record SetVelocity(
     long Id,
     Vector2 Velocity
-) : CoreCommand;
+) : IToPhysics;
 
 public sealed record RayCast(
     long Origin,
@@ -31,14 +30,14 @@ public sealed record RayCast(
 
 public sealed record RayCastRequest(
     List<RayCast> Requests
-) : CoreCommand;
+) : IToPhysics;
 
 public sealed record SetTarget(
     long AgentID,
     long TargetID
-) : CoreCommand;
+) : IToPhysics;
 
 public sealed record SetDestination(
     long AgentID,
     Vector2 TargetPosition
-) : CoreCommand;
+) : IToPhysics;

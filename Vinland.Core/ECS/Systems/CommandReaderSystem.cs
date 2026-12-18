@@ -2,7 +2,6 @@ using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 using Serilog;
 using Vinland.Core.ECS.Services;
-using Vinland.Core.Entities;
 using Vinland.Core.Infrastructure.Channels;
 using Vinland.Core.Infrastructure.Services;
 
@@ -35,10 +34,16 @@ public class CommandReaderSystem : IProtoRunSystem
                     break;
             }
 
-        while (_hub.Host.Reader.TryRead(out var cmd))
+        while (_hub.Logic.Reader.TryRead(out var cmd))
         {
             switch (cmd)
             {
+                case SpawnCommand spawn:
+                    _lifecycle.Spawn(spawn);
+                    break;
+                case DespawnCommand despawn:
+                    _lifecycle.Despawn(despawn);
+                    break;
                 case PositionSnapshot snap:
                     _positionSync.UpdatePositions(snap);
                     break;
@@ -46,7 +51,7 @@ public class CommandReaderSystem : IProtoRunSystem
                     _perceptionResponse.Handle(response);
                     break;
                 default:
-                    Log.Warning("Host command {cmd} not complied", cmd);
+                    Log.Warning("Command {cmd} not complied", cmd);
                     break;
             }
         }

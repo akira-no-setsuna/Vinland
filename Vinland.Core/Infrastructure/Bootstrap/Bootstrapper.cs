@@ -14,7 +14,7 @@ public static class Bootstrapper
 {
     private static void RegisterCoreServices(IServiceCollection services)
     {
-        services.AddSingleton<GameStartup>();
+        services.AddSingleton<LogicManager>();
         services.AddSingleton<ChannelHub>();
         services.AddSingleton<ThreadManager>();
         services.AddSingleton<CommandBuffer>();

@@ -43,7 +43,8 @@ public sealed class EntityLifecycleService
         _positionSync.AddToCell(cmd.Position.GetCell(), cmd.Id);
         
         _hub.ActionStates.TryAdd(cmd.Id, new ActionState()); 
-        _hub.Core.Writer.TryWrite(cmd);
+        _hub.Main.Writer.TryWrite(cmd);
+        _hub.Physics.Writer.TryWrite(cmd);
         
         Log.Information("Entity {Id} added", cmd.Id);
     }
@@ -68,7 +69,8 @@ public sealed class EntityLifecycleService
         
         
         _hub.ActionStates.TryRemove(cmd.Id, out _);
-        _hub.Core.Writer.TryWrite(cmd);
+        _hub.Main.Writer.TryWrite(cmd);
+        _hub.Physics.Writer.TryWrite(cmd);
         
         Log.Information("Entity {Id} removed", cmd.Id);
     }

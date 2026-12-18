@@ -34,7 +34,7 @@ public class MovementSystem : IProtoInitSystem,IProtoRunSystem
             
             mov.Direction = action.MoveDirection;
             
-            _hub.Core.Writer.TryWrite(new SetVelocity(id, mov.Direction * mov.Speed));
+            _hub.Physics.Writer.TryWrite(new SetVelocity(id, mov.Direction * mov.Speed));
         }
     }
 }

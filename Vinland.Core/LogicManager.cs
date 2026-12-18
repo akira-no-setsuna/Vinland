@@ -12,7 +12,7 @@ using EntityKind = Vinland.Core.Entities.EntityKind;
 
 namespace Vinland.Core;
 
-public class GameStartup(
+public class LogicManager(
     ChannelHub hub,
     CommandBuffer buffer,
     EntityRegistry registry,

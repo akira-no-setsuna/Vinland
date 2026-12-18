@@ -5,12 +5,12 @@ namespace Vinland.Core.Infrastructure.Services;
 
 public class CommandBuffer
 {
-    readonly Queue<CoreCommand> _processing = new();
-    readonly ConcurrentQueue<CoreCommand> _incoming = new();
+    readonly Queue<IToMain> _processing = new();
+    readonly ConcurrentQueue<IToMain> _incoming = new();
 
-    public void Enqueue(in CoreCommand cmd) => _incoming.Enqueue(cmd);
-    public bool TryDequeue(out CoreCommand cmd) => _processing.TryDequeue(out cmd);
-    public Queue<CoreCommand> Current() => _processing;
+    public void Enqueue(in IToMain cmd) => _incoming.Enqueue(cmd);
+    public bool TryDequeue(out IToMain cmd) => _processing.TryDequeue(out cmd);
+    public Queue<IToMain> Current() => _processing;
     
     public void Swap()
     {

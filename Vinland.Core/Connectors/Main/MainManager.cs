@@ -5,6 +5,11 @@ namespace Vinland.Core.Connectors.Main;
 
 public abstract class MainManager(ChannelHub hub)
 {
+    public void Init()
+    {
+        CommandRead();
+    }
+    
     public void Update(float deltaTime)
     {
         CommandRead();
@@ -25,8 +30,11 @@ public abstract class MainManager(ChannelHub hub)
                 case PositionSnapshot positionSnapshot:
                     PositionSnapshot(positionSnapshot);
                     break;
+                case EquipCommand equip:
+                    Equip(equip);
+                    break;
                 default:
-                    Log.Warning("Unknown main command: {Command}", cmd);
+                    Log.Warning("Unknown command: {Command}", cmd);
                     break;
             }
     }
@@ -38,4 +46,5 @@ public abstract class MainManager(ChannelHub hub)
     protected abstract void Spawn(SpawnCommand spawn);
     protected abstract void Despawn(DespawnCommand despawn);
     protected abstract void PositionSnapshot(PositionSnapshot snapshot);
+    protected abstract void Equip(EquipCommand equip);
 }

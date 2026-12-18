@@ -73,3 +73,6 @@ animation = &"idle"
 autoplay = "idle"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=778533395]
+
+[node name="FirstSlot" type="Node2D" parent="." unique_id=1684491889]
+position = Vector2(11, -8)

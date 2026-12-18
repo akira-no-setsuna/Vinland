@@ -32,6 +32,7 @@ public sealed class EntityLifecycleService
         _aspect.PositionPool.Add(entity).Value = cmd.Position;
         _aspect.MovementPool.Add(entity).Speed = 2f;
         _aspect.StatePool.Add(entity).State = EntityState.Idle;
+        _aspect.InventoryPool.Add(entity);
 
         ref var vision = ref _aspect.VisionPool.Add(entity);
         vision.Range = 10f;

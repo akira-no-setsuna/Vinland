@@ -37,6 +37,8 @@ public class GameStartup
         Log.Information("=== Initializing game ===");
 
         _threadManager.Start([_logic]);
+        
+        _main.Init();
     }
 
 

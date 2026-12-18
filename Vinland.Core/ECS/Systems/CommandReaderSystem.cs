@@ -15,6 +15,7 @@ public class CommandReaderSystem : IProtoRunSystem
     [DI] private EntityLifecycleService _lifecycle;
     [DI] private PerceptionResponseService _perceptionResponse;
     [DI] private PositionSyncService _positionSync;
+    [DI] private InventoryService _inventory;
 
     public void Run()
     {
@@ -28,6 +29,9 @@ public class CommandReaderSystem : IProtoRunSystem
                     break;
                 case DespawnCommand despawn:
                     _lifecycle.Despawn(despawn);
+                    break;
+                case EquipCommand equip:
+                    _inventory.Equip(equip);
                     break;
                 default:
                     Log.Warning("Command {cmd} not complied", cmd);

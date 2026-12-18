@@ -1,15 +1,61 @@
 using System.Collections.Generic;
 using Godot;
 using Serilog;
+using Vinland.Core.Connectors.Physics;
 using Vinland.Core.Infrastructure.Channels;
+using Vinland.Godot.Connector;
+using Vector2 = System.Numerics.Vector2;
 
-namespace Vinland.Godot.Connector;
+namespace Vinland.Godot.Physics;
 
-public class PhysicsManager(Node2D level, Dictionary<long, CharacterBody2D> entitiesBody)
+public class PhysicsConnector(ChannelHub hub, Node2D level, Dictionary<long, CharacterBody2D> entitiesBody) : Core.Connectors.Physics.PhysicsManager(hub)
 {
     private const float MIN_RAYCAST_DISTANCE_SQ = 0.001f;
 
-    public void SetVelocity(SetVelocity cmd)
+    public override void FixedUpdate(float deltaTime)
+    {
+        foreach (var entry in entitiesBody)
+        {
+            var body = entry.Value;
+            var agent = body.GetNodeOrNull<NavigationAgent2D>("NavigationAgent2D");
+
+            if (agent != null && !agent.IsNavigationFinished())
+            {
+                var nextPathPosition = agent.GetNextPathPosition();
+                var direction = (nextPathPosition - body.GlobalPosition).Normalized();
+
+                body.Velocity = direction * 16.0f;
+            }
+            body.MoveAndSlide();
+        }
+
+    }
+
+    protected override PositionSnapshot PositionSnapshot()
+    {
+        List<long> entities = new();
+        List<Vector2> positions = new();
+        
+        foreach (var entity in entitiesBody)
+        {
+            entities.Add(entity.Key);
+            positions.Add(entity.Value.Position.ToNet());
+        }
+
+        return new PositionSnapshot(entities, positions);
+    }
+
+    protected override void Spawn(SpawnCommand spawn)
+    {
+        Log.Verbose("SpawnCommand is not implemented");
+    }
+
+    protected override void Despawn(DespawnCommand despawn)
+    {
+        Log.Verbose("DespawnCommand is not implemented");
+    }
+
+    protected override void SetVelocity(SetVelocity cmd)
     {
         if (!entitiesBody.TryGetValue(cmd.Id, out var entityBody))
         {
@@ -30,7 +76,7 @@ public class PhysicsManager(Node2D level, Dictionary<long, CharacterBody2D> enti
         entityBody.Velocity = cmd.Velocity.ToGodot();
     }
 
-    public RayCastResponse HandleRayCasts(RayCastRequest request)
+    protected override void RayCast(RayCastRequest request)
     {
         var spaceState = level.GetWorld2D().DirectSpaceState;
         var results = new List<RayCastResult>(request.Requests.Count);
@@ -106,12 +152,22 @@ public class PhysicsManager(Node2D level, Dictionary<long, CharacterBody2D> enti
         }
 
         if (skippedOrigins > 0 || skippedTargets > 0 || degenerateRays > 0)
-            Log.Debug(
+            Log.Verbose(
                 "RayCast batch: {RaysCast} rays, {Requests} requests, " +
                 "{SkippedOrigins} origins skipped, {SkippedTargets} targets skipped, " +
                 "{Degenerate} degenerate (too close)",
                 raysCast, request.Requests.Count, skippedOrigins, skippedTargets, degenerateRays);
+        
+        hub.Logic.Writer.TryWrite( new RayCastResponse(results));
+    }
 
-        return new RayCastResponse(results);
+    protected override void SetTarget(SetTarget setTarget)
+    {
+        if (!entitiesBody.TryGetValue(setTarget.AgentID, out var body)) return;
+
+        var agent = body.GetNodeOrNull<NavigationAgent2D>("NavigationAgent2D");
+        if (agent == null) return;
+
+        agent.TargetPosition = entitiesBody[setTarget.TargetID].GlobalPosition;
     }
 }

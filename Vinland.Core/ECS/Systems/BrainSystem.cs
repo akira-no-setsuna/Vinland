@@ -67,7 +67,7 @@ public class BrainSystem : IProtoInitSystem, IProtoRunSystem
             if (oldTarget != bestTargetId)
             {
                 ref var identity = ref _aspect.IdentityPool.Get(origin);
-                _hub.Core.Writer.TryWrite(new SetTarget(identity.Id, bestTargetId.Value));
+                _hub.Physics.Writer.TryWrite(new SetTarget(identity.Id, bestTargetId.Value));
             }
         }
         else if (state.State == EntityState.Follow)
@@ -92,7 +92,7 @@ public class BrainSystem : IProtoInitSystem, IProtoRunSystem
                 if (vision.TargetId != null)
                 {
                     ref var identity = ref _aspect.IdentityPool.Get(entity);
-                    _hub.Core.Writer.TryWrite(
+                    _hub.Physics.Writer.TryWrite(
                         new SetTarget(identity.Id, vision.TargetId.Value));
                 }
                 break;

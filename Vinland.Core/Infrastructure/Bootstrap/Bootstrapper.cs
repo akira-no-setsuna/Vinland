@@ -4,7 +4,6 @@ using Serilog;
 using Vinland.Core.Connectors.Input;
 using Vinland.Core.ECS.Services;
 using Vinland.Core.ECS.Systems;
-using Vinland.Core.Entities;
 using Vinland.Core.Infrastructure.Channels;
 using Vinland.Core.Infrastructure.Services;
 
@@ -20,19 +19,19 @@ public static class Bootstrapper
         services.AddSingleton<CommandBuffer>();
         services.AddSingleton<ObjectPoolProvider, DefaultObjectPoolProvider>();
         services.AddSingleton<Clock>();
-        
+
         // ECS Systems
         services.AddSingleton<CommandReaderSystem>();
         services.AddSingleton<BrainSystem>();
         services.AddSingleton<MovementSystem>();
         services.AddSingleton<PerceptionSystem>();
-        
+
         // ECS Services
         services.AddSingleton<EntityLifecycleService>();
         services.AddSingleton<PositionSyncService>();
         services.AddSingleton<PerceptionResponseService>();
         services.AddSingleton<InventoryService>();
-        
+
         services.AddSingleton<EntityRegistry>();
     }
 

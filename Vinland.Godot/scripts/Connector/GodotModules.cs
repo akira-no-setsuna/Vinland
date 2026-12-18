@@ -8,7 +8,6 @@ using Vinland.Core.Infrastructure.Bootstrap;
 using Vinland.Core.Infrastructure.Channels;
 using Vinland.Godot.Connector.Input;
 using Vinland.Godot.Main;
-using Vinland.Godot.Physics;
 using PhysicsConnector = Vinland.Godot.Physics.PhysicsConnector;
 
 namespace Vinland.Godot.Connector;

@@ -9,11 +9,11 @@ namespace Vinland.Core.ECS.Systems;
 public class BrainSystem : IProtoInitSystem, IProtoRunSystem
 {
     [DI] private GameAspect _aspect;
-    [DI] private ProtoWorld _world;
-    [DI] private EntityRegistry _registry;
-    [DI] private ChannelHub _hub;
 
     private ProtoIt _brains;
+    [DI] private ChannelHub _hub;
+    [DI] private EntityRegistry _registry;
+    [DI] private ProtoWorld _world;
 
     public void Init(IProtoSystems systems)
     {
@@ -23,7 +23,7 @@ public class BrainSystem : IProtoInitSystem, IProtoRunSystem
 
     public void Run()
     {
-        foreach (ProtoEntity entity in _brains)
+        foreach (var entity in _brains)
         {
             ref var identity = ref _aspect.IdentityPool.Get(entity);
             if (identity.Kind == EntityKind.Player) continue;
@@ -38,7 +38,7 @@ public class BrainSystem : IProtoInitSystem, IProtoRunSystem
         ref var vision = ref _aspect.VisionPool.Get(origin);
         if (vision.VisibleEntities == null) return;
 
-        ref var pos   = ref _aspect.PositionPool.Get(origin);
+        ref var pos = ref _aspect.PositionPool.Get(origin);
         ref var state = ref _aspect.StatePool.Get(origin);
 
         long? bestTargetId = null;
@@ -54,7 +54,11 @@ public class BrainSystem : IProtoInitSystem, IProtoRunSystem
 
             ref var candidatePos = ref _aspect.PositionPool.Get(candidate);
             var d = (pos.Value - candidatePos.Value).LengthSquared();
-            if (d < bestDistance) { bestDistance = d; bestTargetId = targetId; }
+            if (d < bestDistance)
+            {
+                bestDistance = d;
+                bestTargetId = targetId;
+            }
         }
 
         var oldTarget = vision.TargetId;
@@ -63,7 +67,7 @@ public class BrainSystem : IProtoInitSystem, IProtoRunSystem
         if (bestTargetId != null)
         {
             state.State = EntityState.Follow;
-            
+
             if (oldTarget != bestTargetId)
             {
                 ref var identity = ref _aspect.IdentityPool.Get(origin);
@@ -75,7 +79,7 @@ public class BrainSystem : IProtoInitSystem, IProtoRunSystem
             state.State = EntityState.Idle;
         }
     }
-    
+
 
     private void StateProcess(ProtoEntity entity)
     {
@@ -95,6 +99,7 @@ public class BrainSystem : IProtoInitSystem, IProtoRunSystem
                     _hub.Physics.Writer.TryWrite(
                         new SetTarget(identity.Id, vision.TargetId.Value));
                 }
+
                 break;
             }
         }

@@ -6,7 +6,7 @@ namespace Vinland.Godot.Connector.Input;
 
 public class GodotInputSource(ChannelHub channelHub, long id) : InputSource(channelHub, id)
 {
-    protected override ActionState ReadSnapshot() 
+    protected override ActionState ReadSnapshot()
     {
         return new ActionState
         {

@@ -16,9 +16,8 @@ public enum EntityState
 public enum Weapon
 {
     Sword,
-    Bow,
+    Bow
 }
-
 
 public abstract record EntityDefinition(
     string Species,

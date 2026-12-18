@@ -8,7 +8,8 @@ using Vector2 = System.Numerics.Vector2;
 
 namespace Vinland.Godot.Physics;
 
-public class PhysicsConnector(ChannelHub hub, Node2D level, Dictionary<long, CharacterBody2D> entitiesBody) : Core.Connectors.Physics.PhysicsManager(hub)
+public class PhysicsConnector(ChannelHub hub, Node2D level, Dictionary<long, CharacterBody2D> entitiesBody)
+    : PhysicsManager(hub)
 {
     private const float MIN_RAYCAST_DISTANCE_SQ = 0.001f;
 
@@ -26,16 +27,16 @@ public class PhysicsConnector(ChannelHub hub, Node2D level, Dictionary<long, Cha
 
                 body.Velocity = direction * 16.0f;
             }
+
             body.MoveAndSlide();
         }
-
     }
 
     protected override PositionSnapshot PositionSnapshot()
     {
         List<long> entities = new();
         List<Vector2> positions = new();
-        
+
         foreach (var entity in entitiesBody)
         {
             entities.Add(entity.Key);
@@ -149,20 +150,18 @@ public class PhysicsConnector(ChannelHub hub, Node2D level, Dictionary<long, Cha
             }
 
             results.Add(new RayCastResult(rc.Origin, visible));
+
+            hub.Logic.Writer.TryWrite(new RayCastResponse(results));
         }
 
         if (skippedOrigins > 0 || skippedTargets > 0)
-        {
             Log.Debug(
                 "RayCast batch had skipped entities: {SkippedOrigins} origins, {SkippedTargets} targets (rays: {RaysCast}, degenerate: {Degenerate})",
                 skippedOrigins, skippedTargets, raysCast, degenerateRays);
-        }
         else if (degenerateRays > 0)
-        {
             Log.Verbose(
                 "RayCast batch: {RaysCast} rays, {Requests} requests, {Degenerate} degenerate (too close)",
                 raysCast, request.Requests.Count, degenerateRays);
-        }
     }
 
     protected override void SetTarget(SetTarget setTarget)

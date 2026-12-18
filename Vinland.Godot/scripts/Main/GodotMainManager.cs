@@ -7,13 +7,13 @@ using Vinland.Godot.Connector;
 
 namespace Vinland.Godot.Main;
 
-public class GodotMainManager(ChannelHub hub, Node2D level, Dictionary<long, CharacterBody2D> entitiesBody) : Core.Connectors.Main.MainManager(hub)
+public class GodotMainManager(ChannelHub hub, Node2D level, Dictionary<long, CharacterBody2D> entitiesBody)
+    : MainManager(hub)
 {
     private readonly Dictionary<string, PackedScene> _sceneCache = new();
 
     protected override void FixedUpdate(float deltaTime)
     {
-        
     }
 
     protected override void Spawn(SpawnCommand spawn)
@@ -32,6 +32,8 @@ public class GodotMainManager(ChannelHub hub, Node2D level, Dictionary<long, Cha
 
         level.AddChild(instance);
         entitiesBody.Add(spawn.Id, instance);
+
+        Log.Debug($"Entity {spawn.Id} added to scene");
     }
 
     protected override void Despawn(DespawnCommand despawn)

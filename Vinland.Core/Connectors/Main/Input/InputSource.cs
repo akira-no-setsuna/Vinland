@@ -14,7 +14,7 @@ public abstract class InputSource(ChannelHub channelHub, long id)
     {
         var snapshot = ReadSnapshot();
         ReadEvents();
-    
+
         channelHub.ActionStates[Id] = snapshot;
 
         while (InputEvents.TryDequeue(out var evt))

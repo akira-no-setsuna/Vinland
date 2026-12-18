@@ -31,18 +31,17 @@ public static class Logger
             .Enrich.FromLogContext()
             .Enrich.With<ThreadNameEnricher>()
             // .Enrich.With<GameTickEnricher>()
-            .Enrich.WithCallerInfo(        includeFileInfo: true,      // добавить имя файла и номер строки
-                assemblyPrefix: "Vinland.", // префикс сборок вашего проекта
-                filePathDepth: 1            // (опционально) глубина пути к файлу
-                    )
-            
+            .Enrich.WithCallerInfo(true, // добавить имя файла и номер строки
+                "Vinland.", // префикс сборок вашего проекта
+                filePathDepth: 1 // (опционально) глубина пути к файлу
+            )
             .WriteTo.Console(
                 theme: AnsiConsoleTheme.Code,
                 applyThemeToRedirectedOutput: true,
                 outputTemplate:
                 "{Timestamp:HH:mm:ss} [{Level:u3}] [{SourceFile}] {Method}: {Message:lj}{NewLine}{Exception}"
             )
-            
+
             // Main Log
             .WriteTo.Async(a => a.File(
                 LOG_FILE_TEMPLATE,
@@ -53,7 +52,7 @@ public static class Logger
                 shared: false,
                 outputTemplate:
                 "[{Timestamp:HH:mm:ss} {Level:u3}] [{SourceContext}] {Method} ({LineNumber}): {Message:lj}{NewLine}{Exception}"
-                ))
+            ))
 
             // Error Log
             .WriteTo.Logger(lc => lc

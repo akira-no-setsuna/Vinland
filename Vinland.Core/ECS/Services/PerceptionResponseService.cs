@@ -19,7 +19,7 @@ public class PerceptionResponseService
             if (!packed.TryUnpack(_world, out var entity)) continue;
 
             ref var vision = ref _aspect.VisionPool.Get(entity);
-
+            
             vision.VisibleEntities.Clear();
             vision.VisibleEntities.AddRange(result.VisibleTargets);
         }

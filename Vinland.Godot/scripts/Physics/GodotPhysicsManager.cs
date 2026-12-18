@@ -8,8 +8,7 @@ using Vector2 = System.Numerics.Vector2;
 
 namespace Vinland.Godot.Physics;
 
-public class PhysicsConnector(ChannelHub hub, Node2D level, Dictionary<long, CharacterBody2D> entitiesBody)
-    : PhysicsManager(hub)
+public class PhysicsConnector(ChannelHub hub, Node2D level, Dictionary<long, CharacterBody2D> entitiesBody) : Core.Connectors.Physics.PhysicsManager(hub)
 {
     private const float MIN_RAYCAST_DISTANCE_SQ = 0.001f;
 
@@ -27,16 +26,16 @@ public class PhysicsConnector(ChannelHub hub, Node2D level, Dictionary<long, Cha
 
                 body.Velocity = direction * 16.0f;
             }
-
             body.MoveAndSlide();
         }
+
     }
 
     protected override PositionSnapshot PositionSnapshot()
     {
         List<long> entities = new();
         List<Vector2> positions = new();
-
+        
         foreach (var entity in entitiesBody)
         {
             entities.Add(entity.Key);
@@ -116,13 +115,14 @@ public class PhysicsConnector(ChannelHub hub, Node2D level, Dictionary<long, Cha
                     continue;
                 }
 
-                if (!GodotObject.IsInstanceValid(originBody))
+                if (!GodotObject.IsInstanceValid(targetBody))
                 {
-                    skippedOrigins++;
-                    entitiesBody.Remove(rc.Origin);
+                    skippedTargets++;
+                    entitiesBody.Remove(targetId);
                     Log.Warning(
-                        "RayCast origin {Id} present in registry but Godot body is invalid — removed from registry",
-                        rc.Origin);
+                        "RayCast target {Id} present in registry but Godot body is " +
+                        "invalid — removed from registry",
+                        targetId);
                     continue;
                 }
 
@@ -150,9 +150,10 @@ public class PhysicsConnector(ChannelHub hub, Node2D level, Dictionary<long, Cha
             }
 
             results.Add(new RayCastResult(rc.Origin, visible));
-
-            hub.Logic.Writer.TryWrite(new RayCastResponse(results));
         }
+        
+        if (results.Count > 0)
+            hub.Logic.Writer.TryWrite(new RayCastResponse(results));
 
         if (skippedOrigins > 0 || skippedTargets > 0)
             Log.Debug(

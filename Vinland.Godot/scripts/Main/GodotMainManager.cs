@@ -71,16 +71,8 @@ public class GodotMainManager(ChannelHub hub, Node2D level)
             Log.Warning("Entity {OwnerId} not found", equip.OwnerId);
             return;
         }
-
-        if (entity is not IItemHolder holder)
-        {
-            Log.Warning(
-                "{Name} {OwnerId} ({Type}) is not IItemHolder",
-                entity.Name, equip.OwnerId, entity.GetType().Name);
-            return;
-        }
-
-        holder.Equip(equip.Weapon);
+        
+        entity.Equip(equip.Weapon);
     }
     
 }

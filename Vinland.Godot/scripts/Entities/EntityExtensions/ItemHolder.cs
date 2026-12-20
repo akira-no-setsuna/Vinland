@@ -12,17 +12,16 @@ public interface IItemHolder
 
 public static class ItemHolderExtensions
 {
-    public static void Equip(this IItemHolder holder, Weapon item)
+    public static void Equip(this GodotEntity entity, Weapon item)
     {
-        if (holder is not GodotEntity entity)
+        if (entity is not IItemHolder holder)
         {
             Log.Warning(
-                "Equip failed: holder {HolderType} is not a GodotEntity (item {Item})",
-                holder?.GetType().Name ?? "null",
-                item);
+                "Equip failed: {EntityType} (Id={Id}) is not IItemHolder (item {Item})",
+                entity.GetType().Name, entity.Id, item);
             return;
         }
-        
+
         if (holder.FirstSlot == null)
         {
             Log.Warning(
@@ -30,7 +29,7 @@ public static class ItemHolderExtensions
                 entity.GetType().Name, entity.Id, item);
             return;
         }
-        
+
         if (!SceneProvider.TryGet(item, out var scene))
         {
             Log.Warning(
@@ -38,7 +37,7 @@ public static class ItemHolderExtensions
                 item, entity.GetType().Name, entity.Id);
             return;
         }
-        
+
         if (scene.Instantiate() is not Node2D equipment)
         {
             Log.Warning(
@@ -46,7 +45,7 @@ public static class ItemHolderExtensions
                 item, entity.GetType().Name, entity.Id);
             return;
         }
-        
+
         holder.FirstSlot.ClearChildren();
         holder.FirstSlot.AddChild(equipment);
 

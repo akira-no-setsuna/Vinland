@@ -4,7 +4,9 @@ public readonly record struct ActionState(
     bool MoveLeft,
     bool MoveRight,
     bool MoveUp,
-    bool MoveDown
+    bool MoveDown,
+    
+    Vector2 LookDirection
 )
 {
     public Vector2 MoveDirection

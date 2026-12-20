@@ -8,18 +8,18 @@ namespace Vinland.Core.ECS.Services;
 public class PerceptionResponseService
 {
     [DI] private GameAspect _aspect;
-    [DI] private ProtoWorld _world;
     [DI] private EntityRegistry _registry;
-    
+    [DI] private ProtoWorld _world;
+
     public void Handle(RayCastResponse response)
     {
         foreach (var result in response.Results)
         {
             if (!_registry.TryGet(result.Origin, out var packed)) continue;
             if (!packed.TryUnpack(_world, out var entity)) continue;
-            
-            ref var vision = ref _aspect.VisionPool.Get(entity);
 
+            ref var vision = ref _aspect.VisionPool.Get(entity);
+            
             vision.VisibleEntities.Clear();
             vision.VisibleEntities.AddRange(result.VisibleTargets);
         }

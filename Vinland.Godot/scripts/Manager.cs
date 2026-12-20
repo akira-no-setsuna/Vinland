@@ -11,7 +11,7 @@ public partial class Manager : Node2D
 
     public override void _Ready()
     {
-        _startup = new GameStartup(new GodotModules(new Dictionary<long, CharacterBody2D>(), this));
+        _startup = new GameStartup(new GodotModules( this));
     }
 
     public override void _Process(double delta)

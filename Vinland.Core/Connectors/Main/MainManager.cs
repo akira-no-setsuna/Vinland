@@ -1,20 +1,21 @@
-using Microsoft.Extensions.DependencyInjection;
 using Serilog;
-using Vinland.Core.Connectors.Input;
-using Vinland.Core.Infrastructure.Bootstrap;
 using Vinland.Core.Infrastructure.Channels;
-using Vinland.Core.Infrastructure.Services;
 
 namespace Vinland.Core.Connectors.Main;
 
 public abstract class MainManager(ChannelHub hub)
 {
+    public void Init()
+    {
+        CommandRead();
+    }
+    
     public void Update(float deltaTime)
     {
         CommandRead();
         FixedUpdate(deltaTime);
     }
-    
+
     private void CommandRead()
     {
         while (hub.Main.Reader.TryRead(out var cmd))
@@ -29,13 +30,21 @@ public abstract class MainManager(ChannelHub hub)
                 case PositionSnapshot positionSnapshot:
                     PositionSnapshot(positionSnapshot);
                     break;
+                case EquipCommand equip:
+                    Equip(equip);
+                    break;
                 default:
-                    Log.Warning("Unknown main command: {Command}", cmd);
+                    Log.Warning("Unknown command: {Command}", cmd);
                     break;
             }
     }
-    protected virtual void FixedUpdate(float deltaTime) { }
+
+    protected virtual void FixedUpdate(float deltaTime)
+    {
+    }
+
     protected abstract void Spawn(SpawnCommand spawn);
     protected abstract void Despawn(DespawnCommand despawn);
     protected abstract void PositionSnapshot(PositionSnapshot snapshot);
-}   
+    protected abstract void Equip(EquipCommand equip);
+}

@@ -9,17 +9,18 @@ namespace Vinland.Core.ECS.Systems;
 
 public class CommandReaderSystem : IProtoRunSystem
 {
-    [DI] private ChannelHub _hub;
     [DI] private CommandBuffer _buffer;
-    
+    [DI] private ChannelHub _hub;
+
     [DI] private EntityLifecycleService _lifecycle;
-    [DI] private PositionSyncService _positionSync;
     [DI] private PerceptionResponseService _perceptionResponse;
-    
+    [DI] private PositionSyncService _positionSync;
+    [DI] private InventoryService _inventory;
+
     public void Run()
     {
         _buffer.Swap();
-        
+
         while (_buffer.TryDequeue(out var cmd))
             switch (cmd)
             {
@@ -29,13 +30,15 @@ public class CommandReaderSystem : IProtoRunSystem
                 case DespawnCommand despawn:
                     _lifecycle.Despawn(despawn);
                     break;
+                case EquipCommand equip:
+                    _inventory.Equip(equip);
+                    break;
                 default:
-                    Log.Warning("Core command {cmd} not complied", cmd);
+                    Log.Warning("Command {cmd} not complied", cmd);
                     break;
             }
 
         while (_hub.Logic.Reader.TryRead(out var cmd))
-        {
             switch (cmd)
             {
                 case SpawnCommand spawn:
@@ -54,6 +57,5 @@ public class CommandReaderSystem : IProtoRunSystem
                     Log.Warning("Command {cmd} not complied", cmd);
                     break;
             }
-        }
     }
 }

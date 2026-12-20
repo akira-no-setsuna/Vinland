@@ -1,9 +1,5 @@
-using Microsoft.Extensions.DependencyInjection;
 using Serilog;
-using Vinland.Core.Connectors.Input;
-using Vinland.Core.Infrastructure.Bootstrap;
 using Vinland.Core.Infrastructure.Channels;
-using Vinland.Core.Infrastructure.Services;
 
 namespace Vinland.Core.Connectors.Physics;
 
@@ -18,7 +14,6 @@ public abstract class PhysicsManager(ChannelHub hub)
         hub.Logic.Writer.TryWrite(snap);
         hub.Main.Writer.TryWrite(snap);
     }
-
 
 
     private void CommandRead()

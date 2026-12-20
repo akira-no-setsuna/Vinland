@@ -11,9 +11,9 @@ public sealed class PositionSyncService
     [DI] private GameAspect _aspect;
     [DI] private EntityRegistry _registry;
     [DI] private ProtoWorld _world;
-    
-    public Dictionary<(int, int), List<long>> EntitiesMap { get; private set; } = new(4096);
-    
+
+    public Dictionary<(int, int), List<long>> EntitiesMap { get; } = new(4096);
+
     public void UpdatePositions(PositionSnapshot snap)
     {
         if (snap.Entities.Count != snap.Positions.Count)
@@ -26,7 +26,7 @@ public sealed class PositionSyncService
         for (var i = 0; i < snap.Entities.Count; i++)
             UpdatePosition(snap.Entities[i], snap.Positions[i]);
     }
-    
+
     private void UpdatePosition(long id, Vector2 position)
     {
         if (!_registry.TryGet(id, out var packed))
@@ -34,11 +34,11 @@ public sealed class PositionSyncService
             Log.Warning("Entity {ID} not found, cannot set position", id);
             return;
         }
-        
+
         if (packed.TryUnpack(_world, out var entity))
         {
             ref var pos = ref _aspect.PositionPool.Get(entity);
-            
+
             var oldCell = pos.Value.GetCell();
             var newCell = position.GetCell();
 
@@ -47,11 +47,11 @@ public sealed class PositionSyncService
                 RemoveFromCell(oldCell, id);
                 AddToCell(newCell, id);
             }
-            
+
             pos.Value = position;
         }
     }
-    
+
     public void AddToCell((int, int) cell, long id)
     {
         if (!EntitiesMap.TryGetValue(cell, out var list))
@@ -75,7 +75,7 @@ public sealed class PositionSyncService
 
         if (list.Count == 0) EntitiesMap.Remove(cell);
     }
-    
+
     public void RemoveFromCell(long id)
     {
         if (!_registry.TryGet(id, out var packed) || !packed.TryUnpack(_world, out var entity))

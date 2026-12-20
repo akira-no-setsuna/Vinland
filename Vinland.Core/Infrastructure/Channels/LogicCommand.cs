@@ -3,6 +3,7 @@ using Vinland.Core.Entities;
 namespace Vinland.Core.Infrastructure.Channels;
 
 public interface IToLogic;
+
 public sealed record SpawnCommand(
     long Id,
     EntityKind Kind,
@@ -12,6 +13,11 @@ public sealed record SpawnCommand(
 public sealed record DespawnCommand(
     long Id
 ) : IToLogic, IToMain, IToPhysics;
+
+public sealed record EquipCommand(
+    long OwnerId,
+    Weapon Weapon
+) : IToLogic, IToMain;
 
 public sealed record SetVelocity(
     long Id,

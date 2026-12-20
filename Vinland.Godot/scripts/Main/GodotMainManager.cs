@@ -2,34 +2,56 @@ using System.Collections.Generic;
 using Godot;
 using Serilog;
 using Vinland.Core.Connectors.Main;
+using Vinland.Core.Entities;
 using Vinland.Core.Infrastructure.Channels;
 using Vinland.Godot.Connector;
+using Vinland.Godot.Entities;
+using Vinland.Godot.Entities.EntityExtensions;
+using Vinland.Godot.Infrastructure;
+using Player = Vinland.Godot.Entities.Player;
 
 namespace Vinland.Godot.Main;
 
-public class GodotMainManager(ChannelHub hub, Node2D level, Dictionary<long, CharacterBody2D> entities)
+public class GodotMainManager(ChannelHub hub, Node2D level)
     : MainManager(hub)
 {
-    private readonly Dictionary<string, PackedScene> _sceneCache = new();
 
     protected override void Spawn(SpawnCommand spawn)
     {
-        var kind = spawn.Kind.ToString().ToLowerInvariant();
-
-        if (!_sceneCache.TryGetValue(kind, out var scene))
+        if (!SceneProvider.TryGet(spawn.Kind, out var scene))
         {
-            var path = $"res://scenes/{kind}.tscn";
-            scene = GD.Load<PackedScene>(path);
-            _sceneCache[kind] = scene;
+            Log.Warning("Scene not found for {Name}", spawn.Kind);
+            return;
         }
 
-        var instance = scene.Instantiate<CharacterBody2D>();
-        instance.Position = spawn.Position.ToGodot();
+        var instance = scene.Instantiate();
 
-        level.AddChild(instance);
-        entities.Add(spawn.Id, instance);
+        if (instance is not Node2D node2D)
+        {
+            Log.Warning(
+                "Scene '{Name}' root {Type} is not Node2D)", 
+                spawn.Kind, instance.GetType().Name);
+            instance.QueueFree();
+            return;
+        }
 
-        Log.Debug($"Entity {spawn.Id} added to scene");
+        node2D.Position = spawn.Position.ToGodot();
+
+
+        if (instance is GodotEntity entity)
+        {
+            entity.Init(spawn.Id, hub);
+            
+            level.AddChild(node2D);
+            GodotEntityRegistry.TryAdd(spawn.Id, entity);
+            Log.Debug("{Name} {Id} added to scene", spawn.Kind, spawn.Id);
+        }
+        else
+        {
+            Log.Warning(
+                "Scene {Name} root {Type} is not GodotEntity",
+                spawn.Kind,instance.GetType().Name);
+        }
     }
 
     protected override void Despawn(DespawnCommand despawn)
@@ -41,25 +63,24 @@ public class GodotMainManager(ChannelHub hub, Node2D level, Dictionary<long, Cha
     {
         Log.Verbose("PositionSnapshot is not implemented");
     }
-
-    private static readonly NodePath FirstSlot = "FirstSlot";
     
     protected override void Equip(EquipCommand equip)
     {
-        var item = equip.Weapon.ToString().ToLowerInvariant();
-        
-        if (!_sceneCache.TryGetValue(item, out var scene))
+        if (!GodotEntityRegistry.TryGet(equip.OwnerId, out var entity))
         {
-            var path = $"res://scenes/{item}.tscn";
-            scene = GD.Load<PackedScene>(path);
-            _sceneCache[item] = scene;
+            Log.Warning("Entity {OwnerId} not found", equip.OwnerId);
+            return;
         }
 
-        var weapon = scene.Instantiate<Node2D>();
-        
-        if (!entities.TryGetValue(equip.OwnerId, out var entity))
+        if (entity is not IItemHolder holder)
+        {
+            Log.Warning(
+                "{Name} {OwnerId} ({Type}) is not IItemHolder",
+                entity.Name, equip.OwnerId, entity.GetType().Name);
             return;
-        var slot = entity.GetNodeOrNull<Node2D>(FirstSlot);
-        slot.AddChild(weapon);
+        }
+
+        holder.Equip(equip.Weapon);
     }
+    
 }

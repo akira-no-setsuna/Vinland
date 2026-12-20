@@ -98,3 +98,4 @@ logs/
 *.log
 *.pid
 crash-*.txt
+/Vinland.Godot/Vinland.Godot.sln

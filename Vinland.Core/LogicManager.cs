@@ -12,7 +12,7 @@ using EntityKind = Vinland.Core.Entities.EntityKind;
 
 namespace Vinland.Core;
 
-public class GameStartup(
+public class LogicManager(
     ChannelHub hub,
     CommandBuffer buffer,
     EntityRegistry registry,
@@ -58,8 +58,8 @@ public class GameStartup(
 
             .Init();
 
-        buffer.Enqueue(new SpawnCommand(1, EntityKind.Player, Vector2.Zero));
-        buffer.Enqueue(new SpawnCommand(2, EntityKind.Enemy, Vector2.Zero));
+        hub.Logic.Writer.TryWrite(new SpawnCommand(1, EntityKind.Player, Vector2.Zero));
+        hub.Logic.Writer.TryWrite(new SpawnCommand(2, EntityKind.Enemy, Vector2.Zero));
     }
 
     protected override void Update(float deltaTime)

@@ -12,9 +12,9 @@ namespace Vinland.Core.Infrastructure.Bootstrap;
 
 public static class Bootstrapper
 {
-    public static void RegisterCoreServices(IServiceCollection services)
+    private static void RegisterCoreServices(IServiceCollection services)
     {
-        services.AddSingleton<GameStartup>();
+        services.AddSingleton<LogicManager>();
         services.AddSingleton<ChannelHub>();
         services.AddSingleton<ThreadManager>();
         services.AddSingleton<CommandBuffer>();
@@ -26,7 +26,6 @@ public static class Bootstrapper
         services.AddSingleton<BrainSystem>();
         services.AddSingleton<MovementSystem>();
         services.AddSingleton<PerceptionSystem>();
-
         
         // ECS Services
         services.AddSingleton<EntityLifecycleService>();

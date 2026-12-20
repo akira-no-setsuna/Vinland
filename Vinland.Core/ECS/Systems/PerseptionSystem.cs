@@ -44,7 +44,7 @@ public class PerceptionSystem : IProtoInitSystem, IProtoRunSystem
         }
         
         if (requests.Count > 0)
-            _hub.Core.Writer.TryWrite(new RayCastRequest(requests));
+            _hub.Physics.Writer.TryWrite(new RayCastRequest(requests));
     }
     
     private List<long> CollectCandidates(

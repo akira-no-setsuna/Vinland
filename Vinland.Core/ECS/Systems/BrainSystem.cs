@@ -29,17 +29,17 @@ public class BrainSystem : IProtoInitSystem, IProtoRunSystem
             if (identity.Kind == EntityKind.Player) continue;
 
             SightProcess(entity);
+            StateProcess(entity);
         }
     }
 
     private void SightProcess(ProtoEntity origin)
     {
         ref var vision = ref _aspect.VisionPool.Get(origin);
-        
         if (vision.VisibleEntities == null) return;
 
-        ref var pos    = ref _aspect.PositionPool.Get(origin);
-        ref var state  = ref _aspect.StatePool.Get(origin);
+        ref var pos   = ref _aspect.PositionPool.Get(origin);
+        ref var state = ref _aspect.StatePool.Get(origin);
 
         long? bestTargetId = null;
         var bestDistance = float.MaxValue;
@@ -48,34 +48,34 @@ public class BrainSystem : IProtoInitSystem, IProtoRunSystem
         {
             if (!_registry.TryGet(targetId, out var packed)) continue;
             if (!packed.TryUnpack(_world, out var candidate)) continue;
-            
+
             ref var candidateIdentity = ref _aspect.IdentityPool.Get(candidate);
             if (candidateIdentity.Kind != EntityKind.Player) continue;
 
             ref var candidatePos = ref _aspect.PositionPool.Get(candidate);
-            var distance = (pos.Value - candidatePos.Value).LengthSquared();
-
-            if (distance < bestDistance)
-            {
-                bestDistance = distance;
-                bestTargetId = targetId;
-            }
+            var d = (pos.Value - candidatePos.Value).LengthSquared();
+            if (d < bestDistance) { bestDistance = d; bestTargetId = targetId; }
         }
 
+        var oldTarget = vision.TargetId;
         vision.TargetId = bestTargetId;
 
-        if (bestTargetId != null && state.State != EntityState.Follow)
-            ChangeState(origin, EntityState.Follow);
-        else if (bestTargetId != null && vision.TargetId != bestTargetId)
-            ChangeState(origin, EntityState.Idle);
+        if (bestTargetId != null)
+        {
+            state.State = EntityState.Follow;
+            
+            if (oldTarget != bestTargetId)
+            {
+                ref var identity = ref _aspect.IdentityPool.Get(origin);
+                _hub.Physics.Writer.TryWrite(new SetTarget(identity.Id, bestTargetId.Value));
+            }
+        }
+        else if (state.State == EntityState.Follow)
+        {
+            state.State = EntityState.Idle;
+        }
     }
-
-    private void ChangeState(ProtoEntity entity, EntityState newState)
-    {
-        ref var state = ref _aspect.StatePool.Get(entity);
-        state.State = newState;
-        StateProcess(entity);
-    }
+    
 
     private void StateProcess(ProtoEntity entity)
     {
@@ -92,7 +92,7 @@ public class BrainSystem : IProtoInitSystem, IProtoRunSystem
                 if (vision.TargetId != null)
                 {
                     ref var identity = ref _aspect.IdentityPool.Get(entity);
-                    _hub.Core.Writer.TryWrite(
+                    _hub.Physics.Writer.TryWrite(
                         new SetTarget(identity.Id, vision.TargetId.Value));
                 }
                 break;

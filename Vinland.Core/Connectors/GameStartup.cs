@@ -10,7 +10,6 @@ namespace Vinland.Core.Connectors;
 
 public class GameStartup
 {
-    private readonly InputSource _inputSource;
     private readonly LogicManager _logic;
 
     private readonly MainManager _main;
@@ -32,7 +31,6 @@ public class GameStartup
         _main = _services.GetRequiredService<MainManager>();
 
         _threadManager = _services.GetRequiredService<ThreadManager>();
-        _inputSource = _services.GetRequiredService<InputSource>();
 
         Log.Information("=== Initializing game ===");
 
@@ -44,12 +42,12 @@ public class GameStartup
 
     public void Update(float delta)
     {
-        _inputSource.Update();
-        _main.Update(delta);
+        
     }
 
     public void FixedUpdate(float delta)
     {
+        _main.Update(delta);
         _physics.Update(delta);
     }
 }

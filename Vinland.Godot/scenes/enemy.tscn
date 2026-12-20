@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://sdvqxim1ruao"]
 
 [ext_resource type="SpriteFrames" uid="uid://s2jo0tmd3ft5" path="res://skelet_sprite_frames.tres" id="1_m6s0g"]
+[ext_resource type="Script" uid="uid://ctebq4bhlym6o" path="res://scripts/Entities/GodotEntity.cs" id="1_md0e3"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dcr4t"]
 radius = 2.0
@@ -8,6 +9,7 @@ height = 10.0
 
 [node name="enemy" type="CharacterBody2D" unique_id=1983414611]
 motion_mode = 1
+script = ExtResource("1_md0e3")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=94924505]
 position = Vector2(0, -8)

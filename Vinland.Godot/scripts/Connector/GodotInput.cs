@@ -5,7 +5,7 @@ using Vinland.Core.Infrastructure.Channels;
 
 namespace Vinland.Godot.Connector;
 
-public class GodotInputSource(ChannelHub channelHub, Node2D owner, long id) : InputSource(channelHub, id)
+public class GodotInput(ChannelHub channelHub, Node2D owner, long id) : InputSource(channelHub, id)
 {
     protected override ActionState ReadSnapshot()
     {
@@ -22,8 +22,6 @@ public class GodotInputSource(ChannelHub channelHub, Node2D owner, long id) : In
             MoveLeft = Input.IsActionPressed("move_left"),
             MoveRight = Input.IsActionPressed("move_right"),
             
-            // Поменяй LookDirection на имя твоего поля в ActionState
-            // Если в Core ось Y направлена вверх, поставь -lookDir.Y
             LookDirection = new System.Numerics.Vector2(lookDir.X, lookDir.Y)
         };
     }

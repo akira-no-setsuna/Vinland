@@ -23,12 +23,13 @@ public class InventoryService
 
         packed.TryUnpack(_world, out var entity);
 
+        ref var identity = ref _aspect.IdentityPool.Get(entity);
         ref var inventory = ref _aspect.InventoryPool.Get(entity);
 
         inventory.MainSlot = cmd.Weapon;
         _hub.Main.Writer.TryWrite(cmd);
 
-        Log.Debug("Entity {Id} equipped {Weapon}",
-            cmd.OwnerId, cmd.Weapon);
+        Log.Debug("{Name} {Id} equipped {Weapon}",
+            identity.Kind ,identity.Id, cmd.Weapon);
     }
 }

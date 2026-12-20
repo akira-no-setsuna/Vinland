@@ -47,7 +47,7 @@ public sealed class EntityLifecycleService
         _hub.Main.Writer.TryWrite(cmd);
         _hub.Physics.Writer.TryWrite(cmd);
 
-        Log.Information("Entity {Id} added", cmd.Id);
+        Log.Information("{Name} {Id} added", identity.Kind, identity.Id);
     }
 
     public void Despawn(DespawnCommand cmd)
@@ -63,7 +63,7 @@ public sealed class EntityLifecycleService
             _registry.Remove(cmd.Id);
             return;
         }
-
+        
         _positionSync.RemoveFromCell(cmd.Id);
         _registry.Remove(cmd.Id);
         _world.DelEntity(entity);

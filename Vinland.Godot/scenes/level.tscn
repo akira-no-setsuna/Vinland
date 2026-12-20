@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://rs3gfcwj5uyl"]
 
 [ext_resource type="TileSet" uid="uid://csxf8m4462n36" path="res://resourses/dungeon_tileset.tres" id="1_6oxdu"]
-[ext_resource type="Script" uid="uid://dt208okykd80j" path="res://scripts/Main/Manager.cs" id="1_w7c3h"]
+[ext_resource type="Script" uid="uid://dt208okykd80j" path="res://scripts/Manager.cs" id="1_w7c3h"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_boogr"]
 vertices = PackedVector2Array(566.10156, -130.17188, 596.75, 126.546875, 554, -22, 554, -58, -21.671875, -141.85156, -26, -58, -136.00781, 227.82813, -26, -6, 544.1328, 251.50781, 205.32031, 278.9297, 538, -6, 538, -22)

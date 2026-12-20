@@ -60,10 +60,12 @@ animations = [{
 "speed": 10.0
 }]
 
-[node name="knight" type="CharacterBody2D" unique_id=1880220649 node_paths=PackedStringArray("FirstSlot")]
+[node name="knight" type="CharacterBody2D" unique_id=1880220649 node_paths=PackedStringArray("FirstSlot", "_sprite", "_pivot")]
 motion_mode = 1
 script = ExtResource("1_y4r1p")
-FirstSlot = NodePath("FirstSlot")
+FirstSlot = NodePath("Pivot/FirstSlot")
+_sprite = NodePath("AnimatedSprite2D")
+_pivot = NodePath("Pivot")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=727688158]
 rotation = 1.5707964
@@ -77,5 +79,8 @@ autoplay = "idle"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=778533395]
 
-[node name="FirstSlot" type="Node2D" parent="." unique_id=1684491889]
-position = Vector2(11, -8)
+[node name="Pivot" type="Node2D" parent="." unique_id=356730582]
+position = Vector2(0, -8)
+
+[node name="FirstSlot" type="Node2D" parent="Pivot" unique_id=1684491889]
+position = Vector2(11, 0)

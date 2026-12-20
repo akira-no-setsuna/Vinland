@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://cyoe6im6sd68k"]
-
-[ext_resource type="Script" uid="uid://bk1fxq4mkkbvi" path="res://scripts/Connector/GodotInputSource.cs" id="1_jt1lk"]
-
-[node name="input" type="Node" unique_id=344488226]
-script = ExtResource("1_jt1lk")

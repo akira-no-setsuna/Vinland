@@ -13,12 +13,13 @@ public partial class Player : GodotEntity, IItemHolder
 
     public override void _Ready()
     {
+        base._Ready();
         _input = new GodotInput(Hub, this, Id);
     }
 
     public override void _PhysicsProcess(double delta)
     {
-        
+        base._PhysicsProcess(delta);
         _input.Update();
     }
 }

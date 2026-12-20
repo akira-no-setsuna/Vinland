@@ -22,7 +22,7 @@ public class GodotInput(ChannelHub channelHub, Node2D owner, long id) : InputSou
             MoveLeft = Input.IsActionPressed("move_left"),
             MoveRight = Input.IsActionPressed("move_right"),
             
-            LookDirection = new System.Numerics.Vector2(lookDir.X, lookDir.Y)
+            LookDirection = lookDir.ToNet()
         };
     }
 

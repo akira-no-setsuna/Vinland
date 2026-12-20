@@ -1,3 +1,4 @@
+using System;
 using Godot;
 using Serilog;
 using Vinland.Core.Entities;
@@ -9,6 +10,10 @@ namespace Vinland.Godot.Entities;
 public partial class GodotEntity : CharacterBody2D
 {
     public long Id { get; private set; }
+    
+    [Export] private AnimatedSprite2D _sprite;
+    [Export] private Node2D _pivot;
+    
     protected ChannelHub Hub;
 
     private bool _isInitialized;
@@ -19,11 +24,20 @@ public partial class GodotEntity : CharacterBody2D
         
         _isInitialized = true;
     }
-
+    
     public override void _Ready()
     {
         if (!_isInitialized)
             Log.Error("Godot Entity not initialized");
+    }
+    
+    public override void _PhysicsProcess(double delta)
+    {
+        Hub.ActionStates.TryGetValue(Id, out var state);
+        var dir = state.LookDirection;
+        
+        _pivot.Rotation = MathF.Atan2(dir.Y, dir.X);
+        _sprite.FlipH = dir.X < 0;
     }
 }
 

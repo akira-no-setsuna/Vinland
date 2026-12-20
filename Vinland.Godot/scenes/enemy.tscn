@@ -7,9 +7,11 @@
 radius = 2.0
 height = 10.0
 
-[node name="enemy" type="CharacterBody2D" unique_id=1983414611]
+[node name="enemy" type="CharacterBody2D" unique_id=1983414611 node_paths=PackedStringArray("_sprite", "_pivot")]
 motion_mode = 1
 script = ExtResource("1_md0e3")
+_sprite = NodePath("AnimatedSprite2D")
+_pivot = NodePath("Pivot")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=94924505]
 position = Vector2(0, -8)
@@ -22,3 +24,6 @@ rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_dcr4t")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1401267227]
+
+[node name="Pivot" type="Node2D" parent="." unique_id=1083434277]
+position = Vector2(0, -6)

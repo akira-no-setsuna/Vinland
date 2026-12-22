@@ -1,13 +1,18 @@
+using System.Collections.Generic;
 using Godot;
-using Vinland.Core.Connectors.Input;
+using Vinland.Core.Connectors.Main.Input;
 using Vinland.Core.Entities.Controller;
 using Vinland.Core.Infrastructure.Channels;
 
 namespace Vinland.Godot.Connector;
 
-public class GodotInput(ChannelHub channelHub, Node2D owner, long id) : InputSource(channelHub, id)
+public class GodotInput(ChannelHub channelHub, Node2D owner, long id) : IInputSource
 {
-    protected override ActionState ReadSnapshot()
+    public long Id { get; } = id;
+    public ChannelHub Hub { get; set; } = channelHub;
+    public Queue<ActionIntent> InputEvents { get; init; } = new();
+
+    public ActionState InputSnapshot()
     {
         var viewport = owner.GetViewport();
         var playerScreenPos = owner.GetGlobalTransformWithCanvas().Origin;
@@ -26,16 +31,15 @@ public class GodotInput(ChannelHub channelHub, Node2D owner, long id) : InputSou
         };
     }
 
-    protected override void ReadEvents()
+    void IInputSource.ReadEvents()
     {
-        CheckAction(GameAction.Attack, "attack");
+        CheckAction(GameAction.FirstAttack, "attack");
     }
 
     private void CheckAction(GameAction gameAction, string actionName)
     {
         if (Input.IsActionJustPressed(actionName))
             InputEvents.Enqueue(new ActionIntent(Id, gameAction, ActionPhase.Pressed));
-
         if (Input.IsActionJustReleased(actionName))
             InputEvents.Enqueue(new ActionIntent(Id, gameAction, ActionPhase.Released));
     }

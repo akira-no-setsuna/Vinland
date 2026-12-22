@@ -2,7 +2,7 @@ using Serilog;
 using Vinland.Core.Entities.Controller;
 using Vinland.Core.Infrastructure.Channels;
 
-namespace Vinland.Core.Connectors.Input;
+namespace Vinland.Core.Connectors.Main.Input;
 
 public abstract class InputSource(ChannelHub channelHub, long id)
 {

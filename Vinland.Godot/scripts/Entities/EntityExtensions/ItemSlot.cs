@@ -1,6 +1,18 @@
-namespace Vinland.Godot.Entities.EntityExtensions;
+using Godot;
+using Vinland.Godot.Infrastructure;
+using Vinland.Godot.Items;
 
-public class ItemSlot
+[GlobalClass]
+public partial class ItemSlot : Node2D
 {
-    
+    public GodotItem Item
+    {
+        get;
+        set
+        {
+            field = value; 
+            this.ClearChildren();
+            AddChild(value);
+        }
+    }
 }

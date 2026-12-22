@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://c12nye14mia73" path="res://assets/player/knight_m_run_anim_f1.png" id="7_oi1vv"]
 [ext_resource type="Texture2D" uid="uid://da41x7wlehisy" path="res://assets/player/knight_m_run_anim_f2.png" id="8_06ia3"]
 [ext_resource type="Texture2D" uid="uid://bmnm46lejnw7t" path="res://assets/player/knight_m_run_anim_f3.png" id="9_8a0iq"]
+[ext_resource type="Script" uid="uid://b642qpk08f3tu" path="res://scripts/Entities/EntityExtensions/ItemSlot.cs" id="11_d2wvv"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_defia"]
 radius = 3.0
@@ -63,7 +64,7 @@ animations = [{
 [node name="knight" type="CharacterBody2D" unique_id=1880220649 node_paths=PackedStringArray("FirstSlot", "_sprite", "_pivot")]
 motion_mode = 1
 script = ExtResource("1_y4r1p")
-FirstSlot = NodePath("Pivot/FirstSlot")
+FirstSlot = NodePath("Pivot/ItemSlot")
 _sprite = NodePath("AnimatedSprite2D")
 _pivot = NodePath("Pivot")
 
@@ -82,5 +83,7 @@ autoplay = "idle"
 [node name="Pivot" type="Node2D" parent="." unique_id=356730582]
 position = Vector2(0, -8)
 
-[node name="FirstSlot" type="Node2D" parent="Pivot" unique_id=1684491889]
-position = Vector2(11, 0)
+[node name="ItemSlot" type="Node2D" parent="Pivot" unique_id=2067636795]
+position = Vector2(9, 0)
+script = ExtResource("11_d2wvv")
+metadata/_custom_type_script = "uid://b642qpk08f3tu"

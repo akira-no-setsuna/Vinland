@@ -16,4 +16,8 @@ public static class VectorConvertor
     {
         return new Vector2Net(v.X / PIXELS_PER_METER, v.Y / PIXELS_PER_METER);
     }
+    
+    public static Vector2GD ToGodotDir(this Vector2Net v) => new(v.X, v.Y);
+
+    public static Vector2Net ToNetDir(this Vector2GD v) => new(v.X, v.Y);
 }

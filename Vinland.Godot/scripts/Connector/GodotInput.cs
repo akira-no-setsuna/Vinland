@@ -3,6 +3,7 @@ using Godot;
 using Vinland.Core.Connectors.Main.Input;
 using Vinland.Core.Entities.Controller;
 using Vinland.Core.Infrastructure.Channels;
+using Vector2 = System.Numerics.Vector2;
 
 namespace Vinland.Godot.Connector;
 
@@ -18,15 +19,18 @@ public class GodotInput(ChannelHub channelHub, Node2D owner, long id) : IInputSo
         var playerScreenPos = owner.GetGlobalTransformWithCanvas().Origin;
         var mousePos = viewport.GetMousePosition();
 
+        Vector2 dir = new(
+            (Input.IsActionPressed("move_right") ? 1f : 0f) - (Input.IsActionPressed("move_left") ? 1f : 0f),
+            (Input.IsActionPressed("move_down") ? 1f : 0f) - (Input.IsActionPressed("move_up") ? 1f : 0f)
+        );
+        
         var lookDir = (mousePos - playerScreenPos).Normalized();
-
+        
         return new ActionState
         {
-            MoveUp = Input.IsActionPressed("move_up"),
-            MoveDown = Input.IsActionPressed("move_down"),
-            MoveLeft = Input.IsActionPressed("move_left"),
-            MoveRight = Input.IsActionPressed("move_right"),
-            
+           MoveDirection = dir.LengthSquared() > 0.01f
+               ? Vector2.Normalize(dir)
+               : Vector2.Zero,
             LookDirection = lookDir.ToNet()
         };
     }

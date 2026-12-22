@@ -35,6 +35,7 @@ public abstract partial class GodotEntity : CharacterBody2D
     
     public override void _PhysicsProcess(double delta)
     {
+        MoveAndSlide();
         Hub.ActionStates.TryGetValue(Id, out var state);
         LookDirection = state.LookDirection.ToGodot();
         

@@ -23,9 +23,10 @@ public partial class Player : GodotEntity, IItemHolder
 
     public override void _PhysicsProcess(double delta)
     {
-        base._PhysicsProcess(delta);
         _input.Update();
         InputProcess();
+        
+        base._PhysicsProcess(delta);
     }
 
     private void InputProcess()

@@ -6,6 +6,7 @@ using Vinland.Core.Connectors.Physics;
 using Vinland.Core.Infrastructure.Channels;
 using Vinland.Godot.Connector;
 using Vinland.Godot.Entities;
+using Vinland.Godot.Entities.EntityExtensions;
 using Vinland.Godot.Infrastructure;
 using Vector2 = System.Numerics.Vector2;
 
@@ -30,23 +31,6 @@ public class PhysicsConnector(ChannelHub hub, Node2D level) : Core.Connectors.Ph
 
     public override void FixedUpdate(float deltaTime)
     {
-        foreach (var entry in GodotEntityRegistry.Current())
-        {
-            if (!GodotObject.IsInstanceValid(entry.Value))
-                continue;
-
-            var body = entry.Value;
-            var agent = body.GetNodeOrNull<NavigationAgent2D>("NavigationAgent2D");
-
-            if (agent != null && !agent.IsNavigationFinished())
-            {
-                var nextPathPosition = agent.GetNextPathPosition();
-                var direction = (nextPathPosition - body.GlobalPosition).Normalized();
-                body.Velocity = direction * 16.0f;
-            }
-
-            body.MoveAndSlide();
-        }
     }
 
     protected override PositionSnapshot PositionSnapshot()
@@ -249,11 +233,8 @@ public class PhysicsConnector(ChannelHub hub, Node2D level) : Core.Connectors.Ph
     protected override void SetTarget(SetTarget setTarget)
     {
         if (!GodotEntityRegistry.TryGet(setTarget.AgentID, out var body)) return;
+        if (!GodotEntityRegistry.TryGet(setTarget.TargetID, out var target)) return;
 
-        var agent = body.GetNodeOrNull<NavigationAgent2D>("NavigationAgent2D");
-        if (agent == null) return;
-
-        GodotEntityRegistry.TryGet(setTarget.TargetID, out var target);
-        agent.TargetPosition = target.GlobalPosition;
+        body.SetTarget(target);
     }
 }

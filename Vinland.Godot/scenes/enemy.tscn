@@ -7,9 +7,10 @@
 radius = 2.0
 height = 10.0
 
-[node name="enemy" type="CharacterBody2D" unique_id=1983414611 node_paths=PackedStringArray("_sprite", "_pivot")]
+[node name="enemy" type="CharacterBody2D" unique_id=1983414611 node_paths=PackedStringArray("Agent", "_sprite", "_pivot")]
 motion_mode = 1
 script = ExtResource("1_md0e3")
+Agent = NodePath("NavigationAgent2D")
 _sprite = NodePath("AnimatedSprite2D")
 _pivot = NodePath("Pivot")
 

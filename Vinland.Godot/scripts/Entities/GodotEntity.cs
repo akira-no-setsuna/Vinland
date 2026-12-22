@@ -3,11 +3,12 @@ using Godot;
 using Serilog;
 using Vinland.Core.Entities;
 using Vinland.Core.Infrastructure.Channels;
+using Vinland.Godot.Connector;
 using Vinland.Godot.Infrastructure;
 
 namespace Vinland.Godot.Entities;
 
-public partial class GodotEntity : CharacterBody2D
+public abstract partial class GodotEntity : CharacterBody2D
 {
     public long Id { get; private set; }
     
@@ -15,6 +16,7 @@ public partial class GodotEntity : CharacterBody2D
     [Export] private Node2D _pivot;
     
     protected ChannelHub Hub;
+    protected Vector2 LookDirection;
 
     private bool _isInitialized;
     public void Init(long id, ChannelHub channelHub)
@@ -34,10 +36,10 @@ public partial class GodotEntity : CharacterBody2D
     public override void _PhysicsProcess(double delta)
     {
         Hub.ActionStates.TryGetValue(Id, out var state);
-        var dir = state.LookDirection;
+        LookDirection = state.LookDirection.ToGodot();
         
-        _pivot.Rotation = MathF.Atan2(dir.Y, dir.X);
-        _sprite.FlipH = dir.X < 0;
+        _pivot.Rotation = LookDirection.Angle();
+        _sprite.FlipH = LookDirection.X < 0;
     }
 }
 

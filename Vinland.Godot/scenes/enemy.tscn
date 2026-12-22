@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://sdvqxim1ruao"]
 
 [ext_resource type="SpriteFrames" uid="uid://s2jo0tmd3ft5" path="res://skelet_sprite_frames.tres" id="1_m6s0g"]
-[ext_resource type="Script" uid="uid://ctebq4bhlym6o" path="res://scripts/Entities/GodotEntity.cs" id="1_md0e3"]
+[ext_resource type="Script" uid="uid://ws0hs2bmowsd" path="res://scripts/Entities/Enemy.cs" id="1_md0e3"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dcr4t"]
 radius = 2.0

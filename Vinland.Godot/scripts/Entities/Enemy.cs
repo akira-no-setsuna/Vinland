@@ -1,6 +1,6 @@
 namespace Vinland.Godot.Entities;
 
-public class Enemy
+public partial class Enemy : GodotEntity
 {
     
 }

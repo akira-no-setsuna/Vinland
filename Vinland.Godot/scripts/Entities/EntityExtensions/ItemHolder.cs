@@ -46,7 +46,9 @@ public static class ItemHolderExtensions
                 item, entity.GetType().Name, entity.Id);
             return;
         }
-
+        
+        equipment.Owner = entity;
+        equipment.Kind = item;
         holder.FirstSlot.Item = equipment;
         
         Log.Debug("{Name} {Id} equipped {Weapon}",

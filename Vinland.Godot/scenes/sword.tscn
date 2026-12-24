@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cbejtk2gsncdv"]
 
-[ext_resource type="Texture2D" uid="uid://d4maab25jpi20" path="res://assets/raw/0x72_DungeonTilesetII_v1.7/frames/weapon_axe.png" id="2_n355p"]
+[ext_resource type="Texture2D" uid="uid://doiln28u0p4od" path="res://assets/abilities/weapon_regular_sword.png" id="2_n355p"]
 [ext_resource type="Script" uid="uid://bf34iy6uqunus" path="res://scripts/Items/Sword.cs" id="3_s4ec8"]
 
 [sub_resource type="Animation" id="Animation_kvcvi"]
@@ -43,18 +43,17 @@ animation = &"sword_swing"
 [sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_s4ec8"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_n355p"]
-graph_offset = Vector2(0, -107)
+graph_offset = Vector2(-321.15332, 24.493515)
 nodes/OneShot/node = SubResource("AnimationNodeOneShot_s4ec8")
 nodes/OneShot/position = Vector2(-80, 120)
 nodes/Animation/node = SubResource("AnimationNodeAnimation_n355p")
 nodes/Animation/position = Vector2(-300, 180)
 node_connections = [&"output", 0, &"OneShot", &"OneShot", 1, &"Animation"]
 
-[node name="sword" type="Node2D" unique_id=963570625 node_paths=PackedStringArray("_visual", "_player")]
-scale = Vector2(-1.09, -1.085)
+[node name="sword" type="Node2D" unique_id=963570625 node_paths=PackedStringArray("_visual", "_animationPlayer")]
 script = ExtResource("3_s4ec8")
 _visual = NodePath("Visual")
-_player = NodePath("AnimationPlayer")
+_animationPlayer = NodePath("Visual/AnimationPlayer")
 
 [node name="Visual" type="Node2D" parent="." unique_id=1499455315]
 
@@ -62,13 +61,19 @@ _player = NodePath("AnimationPlayer")
 texture = ExtResource("2_n355p")
 offset = Vector2(0, -7.5)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1776751393]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Visual" unique_id=1776751393]
+root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_37aoe")
 
-[node name="AnimationTree" type="AnimationTree" parent="AnimationPlayer" unique_id=974160790]
-root_node = NodePath("../..")
+[node name="AnimationTree" type="AnimationTree" parent="Visual/AnimationPlayer" unique_id=974160790]
+root_node = NodePath("../../..")
 tree_root = SubResource("AnimationNodeBlendTree_n355p")
 anim_player = NodePath("..")
 parameters/OneShot/active = false
 parameters/OneShot/internal_active = false
 parameters/OneShot/request = 0
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2088753761]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=1952153133]
+polygon = PackedVector2Array(0, -5, 0, -18, 13, -13, 18, 0, 13, 13, 0, 18, 0, 5, 4, 0)

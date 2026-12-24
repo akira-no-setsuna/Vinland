@@ -36,19 +36,20 @@ public sealed class EntityLifecycleService
         }
         else
         {
-            _aspect.MovementPool.Add(entity).Speed = 1.5f;
-            
-            _aspect.StatePool.Add(entity).State = EntityState.Idle;
-            
-            ref var vision = ref _aspect.VisionPool.Add(entity);
-
             var targets = new ConcurrentHashSet<long>();
-            vision.Targets = targets;
+            
+            _aspect.MovementPool.Add(entity).Speed = 1.5f;
+            _aspect.StatePool.Add(entity).State = EntityState.Idle;
+            _aspect.VisionPool.Add(entity).Targets = targets;
             
             _hub.Physics.Writer.TryWrite(new AddObserver(identity.Id, 10f, targets));
         }
         _aspect.PositionPool.Add(entity).Value = cmd.Position;
         _aspect.InventoryPool.Add(entity);
+        
+        ref var health = ref _aspect.HealthPool.Add(entity);
+        health.MaxHealth = 100f;
+        health.CurrentHealth = health.MaxHealth;
         
         var packed = _world.PackEntity(entity);
 
@@ -85,6 +86,6 @@ public sealed class EntityLifecycleService
         _hub.Main.Writer.TryWrite(cmd);
         _hub.Physics.Writer.TryWrite(cmd);
 
-        Log.Information("Entity {Id} removed", cmd.Id);
+        Log.Information("Entity {Id} despawned", cmd.Id);
     }
 }

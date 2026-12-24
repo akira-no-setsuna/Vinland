@@ -14,4 +14,5 @@ public class GameAspect : ProtoAspectInject
     public ProtoPool<PositionComponent> PositionPool;
     public ProtoPool<StateComponent> StatePool;
     public ProtoPool<VisionComponent> VisionPool;
+    public ProtoPool<HealthComponent> HealthPool;
 }

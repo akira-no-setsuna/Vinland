@@ -27,6 +27,9 @@ public abstract class PhysicsManager(ChannelHub hub)
                 case DespawnCommand despawn:
                     Despawn(despawn);
                     break;
+                case AddObserver observer:
+                    AddObserver(observer);
+                    break;
                 case SetVelocity setVelocity:
                     SetVelocity(setVelocity);
                     break;
@@ -49,6 +52,7 @@ public abstract class PhysicsManager(ChannelHub hub)
     protected abstract PositionSnapshot PositionSnapshot();
     protected abstract void Spawn(SpawnCommand spawn);
     protected abstract void Despawn(DespawnCommand despawn);
+    protected abstract void AddObserver(AddObserver observer);
     protected abstract void SetVelocity(SetVelocity setVelocity);
     protected abstract void RayCast(RayCastRequest rayCast);
     protected abstract void SetTarget(SetTarget setTarget);

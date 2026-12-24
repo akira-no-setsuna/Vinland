@@ -1,5 +1,7 @@
 using Godot;
+using Serilog;
 using Vinland.Core.Entities;
+using Vinland.Core.Infrastructure.Channels;
 using Vinland.Godot.Entities;
 
 namespace Vinland.Godot.Items;
@@ -13,6 +15,22 @@ public partial class GodotItem : Node2D
     
     [Export] public Node2D Visual;
     [Export] public AnimationPlayer _animationPlayer;
+    
+    private bool _isInitialized;
+
+    public void Init(GodotEntity owner, Weapon kind)
+    {
+        Owner = owner;
+        Kind = kind;
+        
+        _isInitialized = true;
+    }
+    
+    public override void _Ready()
+    {
+        if (!_isInitialized)
+            Log.Error("Godot Entity not initialized");
+    }
     
     public override void _PhysicsProcess(double delta)
     {

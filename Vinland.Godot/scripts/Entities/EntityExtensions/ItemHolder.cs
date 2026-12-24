@@ -47,6 +47,7 @@ public static class ItemHolderExtensions
             return;
         }
         
+        equipment.Init(entity, item);
         equipment.Owner = entity;
         equipment.Kind = item;
         holder.FirstSlot.Item = equipment;

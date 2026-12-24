@@ -6,7 +6,7 @@ namespace Vinland.Godot.Entities.EntityExtensions;
 
 public partial class ObserverArea : Area2D
 {
-    public float Radius { get; set; }
+    public float Radius { get; set; } = 10f;
     public float Interval { get; set; } = 0.2f;
     public ConcurrentHashSet<long> Targets { get; set; } = new();
 

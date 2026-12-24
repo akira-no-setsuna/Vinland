@@ -2,6 +2,8 @@ using Godot;
 using Vinland.Godot.Infrastructure;
 using Vinland.Godot.Items;
 
+namespace Vinland.Godot.Entities.EntityExtensions;
+
 [GlobalClass]
 public partial class ItemSlot : Node2D
 {

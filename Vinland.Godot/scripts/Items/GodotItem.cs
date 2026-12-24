@@ -7,15 +7,13 @@ namespace Vinland.Godot.Items;
 [GlobalClass]
 public partial class GodotItem : Node2D
 {
-    public GodotEntity Owner { get; set; }
+    public new GodotEntity Owner { get; set; }
     public Weapon Kind { get; set; }
+    public bool IsBusy { get; set; }
     
-    [Export] private Node2D _visual;
+    [Export] public Node2D Visual;
     [Export] public AnimationPlayer _animationPlayer;
-
-    public Node2D Visual => _visual;
-    public bool IsAttacking { get; set; }
-
+    
     public override void _PhysicsProcess(double delta)
     {
         bool isLookingLeft = Mathf.Cos(GlobalRotation) < 0f;

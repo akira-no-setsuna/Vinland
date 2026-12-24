@@ -9,7 +9,7 @@ namespace Vinland.Godot.Connector;
 
 public class GodotInput(ChannelHub channelHub, Node2D owner, long id) : IInputSource
 {
-    public long Id { get; } = id;
+    public long Id { get; set; } = id;
     public ChannelHub Hub { get; set; } = channelHub;
     public Queue<ActionIntent> InputEvents { get; init; } = new();
 
@@ -20,8 +20,8 @@ public class GodotInput(ChannelHub channelHub, Node2D owner, long id) : IInputSo
         var mousePos = viewport.GetMousePosition();
 
         Vector2 dir = new(
-            (Input.IsActionPressed("move_right") ? 1f : 0f) - (Input.IsActionPressed("move_left") ? 1f : 0f),
-            (Input.IsActionPressed("move_down") ? 1f : 0f) - (Input.IsActionPressed("move_up") ? 1f : 0f)
+            (global::Godot.Input.IsActionPressed("move_right") ? 1f : 0f) - (global::Godot.Input.IsActionPressed("move_left") ? 1f : 0f),
+            (global::Godot.Input.IsActionPressed("move_down") ? 1f : 0f) - (global::Godot.Input.IsActionPressed("move_up") ? 1f : 0f)
         );
         
         var lookDir = (mousePos - playerScreenPos).Normalized();
@@ -35,16 +35,17 @@ public class GodotInput(ChannelHub channelHub, Node2D owner, long id) : IInputSo
         };
     }
 
-    void IInputSource.ReadEvents()
+    public void ReadEvents()
     {
         CheckAction(GameAction.FirstAttack, "attack");
     }
 
     private void CheckAction(GameAction gameAction, string actionName)
     {
-        if (Input.IsActionJustPressed(actionName))
+        
+        if (global::Godot.Input.IsActionJustPressed(actionName))
             InputEvents.Enqueue(new ActionIntent(Id, gameAction, ActionPhase.Pressed));
-        if (Input.IsActionJustReleased(actionName))
+        if (global::Godot.Input.IsActionJustReleased(actionName))
             InputEvents.Enqueue(new ActionIntent(Id, gameAction, ActionPhase.Released));
     }
 }

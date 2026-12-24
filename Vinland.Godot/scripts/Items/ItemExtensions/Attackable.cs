@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Godot;
 using Serilog;
+using Vinland.Core.Infrastructure.Channels;
 using Vinland.Godot.Entities;
 
 namespace Vinland.Godot.Items.ItemExtensions;
@@ -167,6 +168,8 @@ public static class AttackableExtensions
         
         if (target is GodotEntity entity)
         {
+            item.Owner?.Hub.Logic.Writer.TryWrite(new Hit(entity.Id, item.Owner.Id, item.Kind));
+            
             Log.Debug(
                 "{OwnerName} {OwnerId} hit {TargetName} {TargetId} with {ItemName}",
                 item.Owner?.Kind.ToString() ?? "Unknown",

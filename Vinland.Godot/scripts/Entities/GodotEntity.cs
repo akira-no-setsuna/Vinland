@@ -13,11 +13,11 @@ public partial class GodotEntity : CharacterBody2D
 {
     public long Id { get; private set; }
     public EntityKind Kind { get; private set; }
+    public ChannelHub Hub;
     
     [Export] private AnimatedSprite2D _sprite;
     [Export] private Node2D _pivot;
     
-    protected ChannelHub Hub;
     protected Vector2 LookDirection;
 
     private bool _isInitialized;

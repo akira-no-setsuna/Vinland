@@ -8,9 +8,11 @@ using Vinland.Godot.Infrastructure;
 
 namespace Vinland.Godot.Entities;
 
-public abstract partial class GodotEntity : CharacterBody2D
+[GlobalClass]
+public partial class GodotEntity : CharacterBody2D
 {
     public long Id { get; private set; }
+    public EntityKind Kind { get; private set; }
     
     [Export] private AnimatedSprite2D _sprite;
     [Export] private Node2D _pivot;
@@ -19,9 +21,10 @@ public abstract partial class GodotEntity : CharacterBody2D
     protected Vector2 LookDirection;
 
     private bool _isInitialized;
-    public void Init(long id, ChannelHub channelHub)
+    public void Init(long id, EntityKind kind, ChannelHub channelHub)
     {
         Id = id;
+        Kind = kind;
         Hub = channelHub;
         
         _isInitialized = true;

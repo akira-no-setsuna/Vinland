@@ -40,7 +40,7 @@ public class GodotMainManager(ChannelHub hub, Node2D level)
 
         if (instance is GodotEntity entity)
         {
-            entity.Init(spawn.Id, hub);
+            entity.Init(spawn.Id, spawn.Kind, hub);
             
             level.AddChild(node2D);
             GodotEntityRegistry.TryAdd(spawn.Id, entity);

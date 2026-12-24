@@ -20,7 +20,8 @@ public class LogicManager(
     MovementSystem movement,
     EntityLifecycleService entityLifecycle,
     PositionSyncService positionSync,
-    InventoryService inventory
+    InventoryService inventory,
+    CombatService combat
 ) : BaseThread
 {
     private IProtoSystems _systems;
@@ -44,6 +45,7 @@ public class LogicManager(
             .AddService(entityLifecycle)
             .AddService(positionSync)
             .AddService(inventory)
+            .AddService(combat)
             .AddSystem(commandReader, 1)
             .AddSystem(movement, 2)
             .AddSystem(brain, 4)

@@ -30,6 +30,7 @@ public static class Bootstrapper
         services.AddSingleton<EntityLifecycleService>();
         services.AddSingleton<PositionSyncService>();
         services.AddSingleton<InventoryService>();
+        services.AddSingleton<CombatService>();
 
         services.AddSingleton<EntityRegistry>();
     }

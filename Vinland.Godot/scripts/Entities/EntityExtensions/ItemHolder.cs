@@ -2,27 +2,27 @@ using Godot;
 using Serilog;
 using Vinland.Core.Entities;
 using Vinland.Godot.Infrastructure;
+using Vinland.Godot.Items;
 
 namespace Vinland.Godot.Entities.EntityExtensions;
 
 public interface IItemHolder
 {
-    Node2D FirstSlot { get; set; }
+    public ItemSlot FirstSlot { get; protected set; }
 }
 
 public static class ItemHolderExtensions
 {
-    public static void Equip(this IItemHolder holder, Weapon item)
+    public static void Equip(this GodotEntity entity, Weapon item)
     {
-        if (holder is not GodotEntity entity)
+        if (entity is not IItemHolder holder)
         {
             Log.Warning(
-                "Equip failed: holder {HolderType} is not a GodotEntity (item {Item})",
-                holder?.GetType().Name ?? "null",
-                item);
+                "Equip failed: {EntityType} (Id={Id}) is not IItemHolder (item {Item})",
+                entity.GetType().Name, entity.Id, item);
             return;
         }
-        
+
         if (holder.FirstSlot == null)
         {
             Log.Warning(
@@ -30,7 +30,7 @@ public static class ItemHolderExtensions
                 entity.GetType().Name, entity.Id, item);
             return;
         }
-        
+
         if (!SceneProvider.TryGet(item, out var scene))
         {
             Log.Warning(
@@ -38,18 +38,19 @@ public static class ItemHolderExtensions
                 item, entity.GetType().Name, entity.Id);
             return;
         }
-        
-        if (scene.Instantiate() is not Node2D equipment)
+
+        if (scene.Instantiate() is not GodotItem equipment)
         {
             Log.Warning(
-                "Equip failed: scene root is not Node2D for item {Item} on {EntityType} (Id={Id})",
+                "Equip failed: scene root is not GodotItem for item {Item} on {EntityType} (Id={Id})",
                 item, entity.GetType().Name, entity.Id);
             return;
         }
         
-        holder.FirstSlot.ClearChildren();
-        holder.FirstSlot.AddChild(equipment);
-
+        equipment.Owner = entity;
+        equipment.Kind = item;
+        holder.FirstSlot.Item = equipment;
+        
         Log.Debug("{Name} {Id} equipped {Weapon}",
             entity.GetType().Name, entity.Id, item);
     }

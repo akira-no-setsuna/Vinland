@@ -1,7 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.ObjectPool;
 using Serilog;
-using Vinland.Core.Connectors.Input;
 using Vinland.Core.Connectors.Main;
 using Vinland.Core.Connectors.Physics;
 using Vinland.Core.ECS.Services;

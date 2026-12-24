@@ -29,15 +29,23 @@ public sealed class EntityLifecycleService
         identity.Kind = cmd.Kind;
 
         // TODO: Hardcore
+        if (cmd.Kind == EntityKind.Player)
+        {
+            _aspect.MovementPool.Add(entity).Speed = 2f;
+        }
+        else
+        {
+            _aspect.MovementPool.Add(entity).Speed = 1.5f;
+            
+            _aspect.StatePool.Add(entity).State = EntityState.Idle;
+            
+            ref var vision = ref _aspect.VisionPool.Add(entity);
+            vision.Range = 10f;
+            vision.VisibleEntities = new List<long>();
+        }
         _aspect.PositionPool.Add(entity).Value = cmd.Position;
-        _aspect.MovementPool.Add(entity).Speed = 2f;
-        _aspect.StatePool.Add(entity).State = EntityState.Idle;
         _aspect.InventoryPool.Add(entity);
-
-        ref var vision = ref _aspect.VisionPool.Add(entity);
-        vision.Range = 10f;
-        vision.VisibleEntities = new List<long>();
-
+        
         var packed = _world.PackEntity(entity);
 
         _registry.TryAdd(cmd.Id, packed, out _);

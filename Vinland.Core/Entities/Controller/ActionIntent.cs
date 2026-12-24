@@ -6,11 +6,14 @@ public readonly record struct ActionIntent(
     ActionPhase Phase
 );
 
-public enum GameAction : byte
+public enum GameAction
 {
-    Attack = 1,
-    Dodge = 2,
-    Pause = 3
+    FirstAttack,
+    SecondAttack,
+    EnterBlock,
+    ExitBlock,
+    Dodge,
+    Pause
 }
 
 public enum ActionPhase : byte

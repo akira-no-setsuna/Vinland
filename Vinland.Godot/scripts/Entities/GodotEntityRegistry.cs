@@ -8,7 +8,7 @@ public static class GodotEntityRegistry
 
     public static bool TryAdd(long id, GodotEntity entity)
     {
-        return _entities.TryAdd((long)id, entity);
+        return _entities.TryAdd(id, entity);
     }
 
     public static bool TryGet(long id, out GodotEntity entity)

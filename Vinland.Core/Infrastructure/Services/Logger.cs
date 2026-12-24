@@ -31,9 +31,9 @@ public static class Logger
             .Enrich.FromLogContext()
             .Enrich.With<ThreadNameEnricher>()
             // .Enrich.With<GameTickEnricher>()
-            .Enrich.WithCallerInfo(true, // добавить имя файла и номер строки
-                "Vinland.", // префикс сборок вашего проекта
-                filePathDepth: 1 // (опционально) глубина пути к файлу
+            .Enrich.WithCallerInfo(true, 
+                "Vinland.", 
+                filePathDepth: 1
             )
             .WriteTo.Console(
                 theme: AnsiConsoleTheme.Code,

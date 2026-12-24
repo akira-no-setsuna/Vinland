@@ -1,3 +1,4 @@
+using ConcurrentCollections;
 using Vinland.Core.Entities;
 
 namespace Vinland.Core.Infrastructure.Channels;
@@ -13,6 +14,13 @@ public sealed record SpawnCommand(
 public sealed record DespawnCommand(
     long Id
 ) : IToLogic, IToMain, IToPhysics;
+
+public sealed record AddObserver
+(
+    long ObserverId,
+    float Radius,
+    ConcurrentHashSet<long> Targets
+) : IToPhysics;
 
 public sealed record EquipCommand(
     long OwnerId,

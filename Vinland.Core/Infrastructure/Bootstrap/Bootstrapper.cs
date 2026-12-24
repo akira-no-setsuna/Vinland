@@ -25,12 +25,10 @@ public static class Bootstrapper
         services.AddSingleton<CommandReaderSystem>();
         services.AddSingleton<BrainSystem>();
         services.AddSingleton<MovementSystem>();
-        services.AddSingleton<PerceptionSystem>();
 
         // ECS Services
         services.AddSingleton<EntityLifecycleService>();
         services.AddSingleton<PositionSyncService>();
-        services.AddSingleton<PerceptionResponseService>();
         services.AddSingleton<InventoryService>();
 
         services.AddSingleton<EntityRegistry>();

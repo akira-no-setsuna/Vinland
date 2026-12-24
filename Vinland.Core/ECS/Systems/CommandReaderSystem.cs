@@ -13,7 +13,6 @@ public class CommandReaderSystem : IProtoRunSystem
     [DI] private ChannelHub _hub;
 
     [DI] private EntityLifecycleService _lifecycle;
-    [DI] private PerceptionResponseService _perceptionResponse;
     [DI] private PositionSyncService _positionSync;
     [DI] private InventoryService _inventory;
 
@@ -51,7 +50,6 @@ public class CommandReaderSystem : IProtoRunSystem
                     _positionSync.UpdatePositions(snap);
                     break;
                 case RayCastResponse response:
-                    _perceptionResponse.Handle(response);
                     break;
                 default:
                     Log.Warning("Command {cmd} not complied", cmd);

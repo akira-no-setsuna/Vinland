@@ -12,10 +12,15 @@ public partial class Enemy : GodotEntity, IAgent
 
     public override void _PhysicsProcess(double delta)
     {
+        if (Agent == null) return;
+
+        var direction = (Agent.GetNextPathPosition() - GlobalPosition).Normalized();
+
         Hub.ActionStates[Id] = new ActionState
         {
-            MoveDirection = Vector2.Normalize((Agent.GetNextPathPosition() - GlobalPosition).ToNet())
+            MoveDirection = direction.ToNetDir()
         };
+
         base._PhysicsProcess(delta);
     }
 }

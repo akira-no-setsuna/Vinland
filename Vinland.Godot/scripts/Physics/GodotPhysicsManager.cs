@@ -14,6 +14,7 @@ namespace Vinland.Godot.Physics;
 
 public class PhysicsConnector(ChannelHub hub, Node2D level) : Core.Connectors.Physics.PhysicsManager(hub)
 {
+    private const int PPM = 16;
     private const float MIN_RAYCAST_DISTANCE_SQ = 0.001f;
     private const ulong REPORT_INTERVAL_MS = 5_000;
 
@@ -52,6 +53,19 @@ public class PhysicsConnector(ChannelHub hub, Node2D level) : Core.Connectors.Ph
 
     protected override void Despawn(DespawnCommand despawn) =>
         Log.Verbose("DespawnCommand is not implemented");
+
+    protected override void AddObserver(AddObserver observer)
+    {
+        GodotEntityRegistry.TryGet(observer.ObserverId, out var entity);
+
+        var area = new ObserverArea();
+        area.Radius = observer.Radius * PPM; 
+        area.Targets = observer.Targets;
+        
+        entity.AddChild(area);
+        
+        Log.Debug("Observer {Id} added", entity.Id);
+    }
 
     protected override void SetVelocity(SetVelocity cmd)
     {

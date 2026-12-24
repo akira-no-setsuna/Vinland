@@ -1,3 +1,4 @@
+using ConcurrentCollections;
 using Vinland.Core.Entities;
 
 namespace Vinland.Core.ECS;
@@ -31,7 +32,6 @@ public struct InventoryComponent
 
 public struct VisionComponent
 {
-    public long? TargetId;
-    public float Range;
-    public List<long> VisibleEntities;
+    public long? BestTargetId;
+    public ConcurrentHashSet<long> Targets;
 }

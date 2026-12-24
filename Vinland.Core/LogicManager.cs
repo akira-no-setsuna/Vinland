@@ -18,10 +18,8 @@ public class LogicManager(
     CommandReaderSystem commandReader,
     BrainSystem brain,
     MovementSystem movement,
-    PerceptionSystem perception,
     EntityLifecycleService entityLifecycle,
     PositionSyncService positionSync,
-    PerceptionResponseService perceptionResponse,
     InventoryService inventory
 ) : BaseThread
 {
@@ -45,16 +43,14 @@ public class LogicManager(
             .AddService(buffer)
             .AddService(entityLifecycle)
             .AddService(positionSync)
-            .AddService(perceptionResponse)
             .AddService(inventory)
             .AddSystem(commandReader, 1)
             .AddSystem(movement, 2)
-            .AddSystem(perception, 3)
             .AddSystem(brain, 4)
             .Init();
 
         buffer.Enqueue(new SpawnCommand(1, EntityKind.Player, Vector2.Zero));
-        buffer.Enqueue(new SpawnCommand(2, EntityKind.Enemy, Vector2.Zero));
+        buffer.Enqueue(new SpawnCommand(2, EntityKind.Enemy, Vector2.One));
         buffer.Enqueue(new EquipCommand(1, Weapon.Sword));
     }
 

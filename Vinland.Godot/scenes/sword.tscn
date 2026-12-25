@@ -16,6 +16,18 @@ tracks/0/keys = {
 "points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Area2D:monitoring")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_yg07t"]
 resource_name = "sword_swing"
@@ -30,6 +42,18 @@ tracks/0/keys = {
 "points": PackedFloat32Array(0, 0, 0, 0.25, 0, 3.1415927, -0.5, 0, 0, 0, 0, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0, 0.5, 1)
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Area2D:monitoring")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_37aoe"]
 _data = {
@@ -37,22 +61,12 @@ _data = {
 &"sword_swing": SubResource("Animation_yg07t")
 }
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_n355p"]
-animation = &"sword_swing"
+[sub_resource type="CircleShape2D" id="CircleShape2D_86cna"]
+radius = 18.0
 
-[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_s4ec8"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_n355p"]
-graph_offset = Vector2(-321.15332, 24.493515)
-nodes/OneShot/node = SubResource("AnimationNodeOneShot_s4ec8")
-nodes/OneShot/position = Vector2(-80, 120)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_n355p")
-nodes/Animation/position = Vector2(-300, 180)
-node_connections = [&"output", 0, &"OneShot", &"OneShot", 1, &"Animation"]
-
-[node name="sword" type="Node2D" unique_id=963570625 node_paths=PackedStringArray("_visual", "_animationPlayer")]
+[node name="sword" type="Node2D" unique_id=963570625 node_paths=PackedStringArray("Visual", "_animationPlayer")]
 script = ExtResource("3_s4ec8")
-_visual = NodePath("Visual")
+Visual = NodePath("Visual")
 _animationPlayer = NodePath("Visual/AnimationPlayer")
 
 [node name="Visual" type="Node2D" parent="." unique_id=1499455315]
@@ -65,15 +79,8 @@ offset = Vector2(0, -7.5)
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_37aoe")
 
-[node name="AnimationTree" type="AnimationTree" parent="Visual/AnimationPlayer" unique_id=974160790]
-root_node = NodePath("../../..")
-tree_root = SubResource("AnimationNodeBlendTree_n355p")
-anim_player = NodePath("..")
-parameters/OneShot/active = false
-parameters/OneShot/internal_active = false
-parameters/OneShot/request = 0
-
 [node name="Area2D" type="Area2D" parent="." unique_id=2088753761]
+monitoring = false
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=1952153133]
-polygon = PackedVector2Array(0, -5, 0, -18, 13, -13, 18, 0, 13, 13, 0, 18, 0, 5, 4, 0)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=833689371]
+shape = SubResource("CircleShape2D_86cna")

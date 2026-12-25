@@ -9,12 +9,13 @@ namespace Vinland.Core.ECS.Systems;
 
 public class CommandReaderSystem : IProtoRunSystem
 {
-    [DI] private CommandBuffer _buffer;
-    [DI] private ChannelHub _hub;
+    [DI] CommandBuffer _buffer;
+    [DI] ChannelHub _hub;
 
-    [DI] private EntityLifecycleService _lifecycle;
-    [DI] private PositionSyncService _positionSync;
-    [DI] private InventoryService _inventory;
+    [DI] EntityLifecycleService _lifecycle;
+    [DI] PositionSyncService _positionSync;
+    [DI] InventoryService _inventory;
+    [DI] CombatService _combat;
 
     public void Run()
     {
@@ -49,7 +50,8 @@ public class CommandReaderSystem : IProtoRunSystem
                 case PositionSnapshot snap:
                     _positionSync.UpdatePositions(snap);
                     break;
-                case RayCastResponse response:
+                case Hit hit:
+                    _combat.Hit(hit);
                     break;
                 default:
                     Log.Warning("Command {cmd} not complied", cmd);

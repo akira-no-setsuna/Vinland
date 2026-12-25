@@ -39,6 +39,9 @@ public abstract class PhysicsManager(ChannelHub hub)
                 case SetTarget setTarget:
                     SetTarget(setTarget);
                     break;
+                case Knockback knockback:
+                    ApplyKnockback(knockback);
+                    break;
                 default:
                     Log.Warning("Unknown physics command: {Command}", cmd);
                     break;
@@ -56,4 +59,5 @@ public abstract class PhysicsManager(ChannelHub hub)
     protected abstract void SetVelocity(SetVelocity setVelocity);
     protected abstract void RayCast(RayCastRequest rayCast);
     protected abstract void SetTarget(SetTarget setTarget);
+    protected abstract void ApplyKnockback(Knockback knockback);
 }

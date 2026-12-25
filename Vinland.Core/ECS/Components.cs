@@ -35,3 +35,9 @@ public struct VisionComponent
     public long? BestTargetId;
     public ConcurrentHashSet<long> Targets;
 }
+
+public struct HealthComponent
+{
+    public float CurrentHealth;
+    public float MaxHealth;
+}

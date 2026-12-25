@@ -11,7 +11,7 @@ namespace Vinland.Godot.Entities;
 
 public partial class Player : GodotEntity, IItemHolder
 {
-    [Export] public ItemSlot FirstSlot { get; set; }
+    [Export] public EntityExtensions.ItemSlot FirstSlot { get; set; }
 
     private IInputSource _input;
 

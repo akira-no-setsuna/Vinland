@@ -56,8 +56,23 @@ public class GodotMainManager(ChannelHub hub, Node2D level)
 
     protected override void Despawn(DespawnCommand despawn)
     {
-        Log.Verbose("DespawnCommand is not implemented");
+        if (!GodotEntityRegistry.TryGet(despawn.Id, out var entity))
+        {
+            Log.Warning("Despawn failed: Entity {Id} not found in registry", despawn.Id);
+            return;
+        }
+
+        if (GodotObject.IsInstanceValid(entity))
+        {
+            entity.GetParent()?.RemoveChild(entity);
+            entity.QueueFree();
+        }
+
+        GodotEntityRegistry.Remove(despawn.Id);
+
+        Log.Debug("{Name} {Id} despawned", entity.Kind, despawn.Id);
     }
+
 
     protected override void PositionSnapshot(PositionSnapshot snapshot)
     {

@@ -32,6 +32,12 @@ public sealed record SetVelocity(
     Vector2 Velocity
 ) : IToPhysics;
 
+public sealed record Knockback(
+    long TargetId,
+    Vector2 Direction,
+    float Force
+) : IToPhysics;
+
 public sealed record RayCast(
     long Origin,
     List<long> Targets

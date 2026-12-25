@@ -6,7 +6,7 @@ namespace Vinland.Core.Connectors.Main.Input;
 
 public interface IInputSource
 {
-    protected long Id { get; }
+    public long Id { get; set; }
     protected ChannelHub Hub { get; set; }
     public Queue<ActionIntent> InputEvents { get; init; }
 
@@ -14,6 +14,10 @@ public interface IInputSource
     {
         ReadEvents();
         Hub.ActionStates[Id] = InputSnapshot();
+        
+        // while (InputEvents.TryDequeue(out var intent))
+            // Hub.ActionIntents.Writer.TryWrite(intent);
+
     }
     
     public ActionState InputSnapshot();

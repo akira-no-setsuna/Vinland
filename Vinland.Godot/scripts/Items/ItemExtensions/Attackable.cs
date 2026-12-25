@@ -1,10 +1,8 @@
-using System;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 using Godot;
 using Serilog;
+using Vinland.Core.Infrastructure.Channels;
 using Vinland.Godot.Entities;
-using Vinland.Godot.Items;
 
 namespace Vinland.Godot.Items.ItemExtensions;
 
@@ -39,7 +37,7 @@ public static class AttackableExtensions
             return;
         }
 
-        if (item.IsAttacking)
+        if (item.IsBusy)
             return;
 
         var area = item.GetNodeOrNull<Area2D>("Area2D");
@@ -49,9 +47,6 @@ public static class AttackableExtensions
             return;
         }
 
-        if (!area.Monitoring)
-            area.Monitoring = true;
-
         Node2D animatedNode = item.Visual?.GetNodeOrNull<Sprite2D>("Sprite2D") ?? item.Visual;
         if (animatedNode == null)
         {
@@ -59,11 +54,12 @@ public static class AttackableExtensions
             return;
         }
 
-        item.IsAttacking = true;
+        item.IsBusy = true;
         var hitTargets = new HashSet<Node>();
 
         try
         {
+            // Анимация теперь сама управляет area.Monitoring (включает в начале и выключает в конце)
             item._animationPlayer.Play(attackable.AttackName);
 
             await item.ToSignal(item.GetTree(), SceneTree.SignalName.PhysicsFrame);
@@ -106,7 +102,8 @@ public static class AttackableExtensions
         }
         finally
         {
-            item.IsAttacking = false;
+            item.IsBusy = false;
+            area.Monitoring = false;
         }
     }
 
@@ -142,6 +139,13 @@ public static class AttackableExtensions
     {
         if (hitTargets.Contains(target))
             return;
+        
+        long ownerId = item.Owner?.Id ?? -1;
+        
+        if (target is GodotEntity targetEntity && targetEntity.Id == ownerId)
+        {
+            return;
+        }
 
         Vector2 toTarget = target.GlobalPosition - handlePos;
         if (toTarget.LengthSquared() < MIN_HANDLE_RADIUS * MIN_HANDLE_RADIUS)
@@ -162,16 +166,18 @@ public static class AttackableExtensions
         if (!hitTargets.Add(target))
             return;
         
-        Console.WriteLine(new System.Diagnostics.StackTrace(true));
         if (target is GodotEntity entity)
+        {
+            item.Owner?.Hub.Logic.Writer.TryWrite(new Hit(entity.Id, item.Owner.Id, item.Kind));
             
             Log.Debug(
-                "Hit registered: {TargetName} {TargetId} by {OwnerName} {OwnerId} with {ItemName}",
+                "{OwnerName} {OwnerId} hit {TargetName} {TargetId} with {ItemName}",
+                item.Owner?.Kind.ToString() ?? "Unknown",
+                ownerId,
                 entity.Kind,
                 entity.Id,
-                item.Owner?.Kind.ToString() ?? "Unknown",
-                item.Owner?.Id.ToString() ?? "",
                 item.Kind
             );
+        }
     }
 }

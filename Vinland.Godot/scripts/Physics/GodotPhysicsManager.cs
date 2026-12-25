@@ -251,4 +251,10 @@ public class PhysicsConnector(ChannelHub hub, Node2D level) : Core.Connectors.Ph
 
         body.SetTarget(target);
     }
+
+    protected override void ApplyKnockback(Knockback knockback)
+    {
+        if (!GodotEntityRegistry.TryGet(knockback.TargetId, out var body)) return;
+        body.ApplyKnockback(knockback.Direction.ToGodot(), knockback.Force);
+    }
 }
